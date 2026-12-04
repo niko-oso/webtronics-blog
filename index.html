@@ -11,8 +11,9 @@
 <meta property="og:description" content="Разборы, чек-листы и ответы экспертов. Без воды, только то, что работает.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/blog.css">
+<link rel="stylesheet" href="assets/css/theme.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Blog","name":"Блог Webtronics","url":"https://webtronics.ru/blog/","publisher":{"@type":"Organization","name":"Webtronics","url":"https://webtronics.ru/"}}
 </script>
@@ -104,7 +105,6 @@
   <div class="hero__bg" aria-hidden="true"></div>
   <div class="container hero__in">
     <div>
-      <nav class="crumbs" aria-label="Хлебные крошки"><a href="https://webtronics.ru/">Главная</a><span>/</span><span>Блог</span></nav>
       <div class="hero__kicker"><i></i>Новые статьи каждую неделю</div>
       <h1>Блог Webtronics:<br>SEO и&nbsp;маркетинг <span class="pill">без&nbsp;воды</span></h1>
       <p class="hero__text">Разборы, чек-листы и&nbsp;ответы экспертов, которые 15&nbsp;лет продвигают бизнес в&nbsp;Яндексе и&nbsp;Google. Только то, что можно применить уже сегодня.</p>
@@ -138,7 +138,7 @@
 <section class="section section--gray" id="top">
   <div class="container">
     <div class="sec-head" data-reveal>
-      <div><h2 class="h2 h2-bar">Главное в&nbsp;блоге</h2></div>
+      <div><span class="eyebrow">Выбор редакции</span><h2 class="h2 h2-bar">Главное в&nbsp;блоге</h2></div>
     </div>
     <div class="top">
       <div class="top__main" id="topMain"></div>
@@ -161,7 +161,7 @@
   <div class="container">
     <div class="sec-head" data-reveal>
       <div>
-        <h2 class="h2 h2-bar">С&nbsp;чего начать</h2>
+        <span class="eyebrow">Маршруты чтения</span><h2 class="h2 h2-bar">С&nbsp;чего начать</h2>
         <p class="sec-head__sub">Подборки статей под вашу задачу. Отмечаем прочитанное, чтобы вы&nbsp;не&nbsp;потерялись.</p>
       </div>
       <button class="link-more" type="button" data-open="quiz"><span>Подобрать под мою задачу</span><svg width="16" height="16"><use href="#i-arrow"/></svg></button>
@@ -174,7 +174,7 @@
 <section class="section section--gray" id="feed">
   <div class="container">
     <div class="feed-head" data-reveal>
-      <h2 class="h2 h2-bar" id="feedTitle">Свежие статьи</h2>
+      <div><span class="eyebrow">Лента</span><h2 class="h2 h2-bar" id="feedTitle">Свежие статьи</h2></div>
       <div class="feed-head__r">
         <div class="select">
           <label class="visually-hidden" for="sort">Сортировка</label>
@@ -195,7 +195,7 @@
 <section class="section dark" id="audit">
   <div class="container audit">
     <div data-reveal>
-      <h2 class="h2 h2--light h2-bar">Прочитали, как надо? Проверим, как у&nbsp;вас</h2>
+      <span class="eyebrow eyebrow--light">Бесплатно за&nbsp;48&nbsp;часов</span><h2 class="h2 h2--light h2-bar">Прочитали, как надо? Проверим, как у&nbsp;вас</h2>
       <p class="audit__text">Специалист Webtronics бесплатно посмотрит ваш сайт и&nbsp;пришлёт короткий отчёт: что мешает росту и&nbsp;что исправить в&nbsp;первую очередь.</p>
       <ul class="audit__checks">
         <li><span class="tick"><svg width="12" height="12"><use href="#i-tick"/></svg></span><span>Технические ошибки и&nbsp;скорость загрузки</span></li>
@@ -231,7 +231,7 @@
   <div class="container">
     <div class="sec-head" data-reveal>
       <div>
-        <h2 class="h2 h2-bar">Ответы читателям</h2>
+        <span class="eyebrow">Вопрос — ответ</span><h2 class="h2 h2-bar">Ответы читателям</h2>
         <p class="sec-head__sub">Вы&nbsp;спрашиваете, эксперты Webtronics отвечают. Лучшие вопросы разбираем в&nbsp;отдельных статьях.</p>
       </div>
       <a class="link-more" href="https://webtronics.ru/blog/category/answer/"><span>Все ответы</span><svg width="16" height="16"><use href="#i-arrow"/></svg></a>
@@ -256,11 +256,11 @@
 </section>
 
 <!-- 10. Кейсы: доказательство, что советы работают -->
-<section class="section" id="cases">
+<section class="section section--dark" id="cases">
   <div class="container">
     <div class="sec-head" data-reveal>
       <div>
-        <h2 class="h2 h2-bar">Советы из&nbsp;блога в&nbsp;деле</h2>
+        <span class="eyebrow eyebrow--light">Кейсы</span><h2 class="h2 h2--light h2-bar">Советы из&nbsp;блога в&nbsp;деле</h2>
         <p class="sec-head__sub">Те&nbsp;же подходы, о&nbsp;которых пишем, мы&nbsp;применяем в&nbsp;проектах клиентов.</p>
       </div>
       <a class="link-more" href="https://webtronics.ru/cases"><span>Смотреть все кейсы</span><svg width="16" height="16"><use href="#i-arrow"/></svg></a>
@@ -296,7 +296,7 @@
   <div class="container">
     <div class="sec-head" data-reveal>
       <div>
-        <h2 class="h2 h2-bar">Авторы блога</h2>
+        <span class="eyebrow">Эксперты</span><h2 class="h2 h2-bar">Авторы блога</h2>
         <p class="sec-head__sub">Пишут практики, которые каждый день ведут проекты клиентов, а&nbsp;не&nbsp;копирайтеры по&nbsp;заданию.</p>
       </div>
     </div>

@@ -49,12 +49,13 @@
   function svgIcon(name, w) { return '<svg viewBox="0 0 24 24" width="' + (w || 24) + '" height="' + (w || 24) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[name] || '') + '</svg>'; }
 
   /* ---------- Обложки: единый фирменный стиль вместо стоковых фото ---------- */
-  function cover(p, tag) {
-    return '<span class="cover" data-cat="' + p.cat + '" aria-hidden="true">' +
-      (tag ? '<span class="cover__tag">' + esc(catName(p.cat)) + '</span>' : '') +
-      '<span class="cover__icon">' + svgIcon(p.cover.icon) + '</span>' +
-      '<span class="cover__key">' + esc(p.cover.key) + '<small>' + t(p.cover.sub) + '</small></span>' +
-      '<svg class="cover__mark" viewBox="0 0 40 46"><use href="#logo"/></svg>' +
+  function cover(p) {
+    // у каждой статьи своё расположение цветовых пятен, чтобы обложки не повторялись
+    var h = 0, s = String(p.id);
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    var pos = '--x1:' + (5 + h % 30) + '%;--y1:' + (60 + (h >> 3) % 35) + '%;--x2:' + (65 + (h >> 6) % 30) + '%;--y2:' + (5 + (h >> 9) % 35) + '%;--x3:' + (30 + (h >> 12) % 40) + '%';
+    return '<span class="cover" data-cat="' + p.cat + '" style="' + pos + '" aria-hidden="true">' +
+      '<span class="cover__tag">' + esc(catName(p.cat)) + '</span>' +
     '</span>';
   }
 
@@ -77,7 +78,7 @@
 
   function card(p, cls) {
     return '<article class="card ' + (cls || '') + '">' +
-      cover(p, false) + saveBtn(p) +
+      cover(p) + saveBtn(p) +
       '<div class="card__body">' +
         '<span class="card__cat">' + esc(catName(p.cat)) + '<span class="card__date">' + fmtDate(p.date) + '</span>' + (isNew(p) ? '<span class="new-dot">Новое</span>' : '') + '</span>' +
         '<h3 class="card__title"><a href="' + p.url + '" data-read="' + p.id + '">' + t(p.title) + '</a></h3>' +
@@ -91,7 +92,7 @@
     var f = B.posts.filter(function (p) { return p.featured; })[0] || B.posts[0];
     $('#featured').innerHTML =
       '<a class="feature" href="' + f.url + '" data-read="' + f.id + '" data-track="hero_feature">' +
-        '<span class="feature__badge">★ Статья месяца</span>' + cover(f, false) +
+        '<span class="feature__badge">★ Статья месяца</span>' + cover(f) +
         '<div class="feature__body"><div class="feature__title">' + t(f.title) + '</div>' +
         '<div class="feature__meta"><span>' + esc(catName(f.cat)) + '</span><span><svg width="15" height="15"><use href="#i-clock"/></svg>' + f.read + ' мин чтения</span><span>Обновлено ' + fmtDate(f.date) + '</span></div></div>' +
       '</a>';
@@ -109,7 +110,7 @@
     var big = list[0], duo = list.slice(1, 3);
     state.topIds = [big.id, duo[0].id, duo[1].id].concat(B.posts.filter(function (p) { return p.featured; }).map(function (p) { return p.id; }));
     $('#topMain').innerHTML =
-      '<article class="big-card card" data-reveal>' + cover(big, true) + saveBtn(big) +
+      '<article class="big-card card" data-reveal>' + cover(big) + saveBtn(big) +
         '<div class="card__body"><span class="card__cat">' + esc(catName(big.cat)) + '<span class="card__date">' + fmtDate(big.date) + '</span>' + (isNew(big) ? '<span class="new-dot">Новое</span>' : '') + '</span>' +
         '<h3 class="card__title"><a href="' + big.url + '" data-read="' + big.id + '">' + t(big.title) + '</a></h3>' +
         '<p class="card__ex">' + t(big.ex) + '</p>' + meta(big, true) + '</div></article>' +
@@ -257,14 +258,16 @@
   function renderQA() {
     $('#acc').innerHTML = B.qa.map(function (x, i) {
       var a = B.authors[x.author];
-      return '<div class="acc__item' + (i === 0 ? ' is-open' : '') + '" data-reveal>' +
-        '<button class="acc__q" type="button" aria-expanded="' + (i === 0) + '"><span><span class="who">' + t(x.who) + '</span>' + t(x.q) + '</span><span class="plus"><svg width="16" height="16"><use href="#i-plus"/></svg></span></button>' +
+      return '<div class="acc__item" data-reveal>' +
+        '<button class="acc__q" type="button" aria-expanded="false"><span><span class="who">' + t(x.who) + '</span>' + t(x.q) + '</span><span class="plus"><svg width="16" height="16"><use href="#i-plus"/></svg></span></button>' +
         '<div class="acc__a"><div><p>' + t(x.a) + '</p><div class="acc__by"><span class="author">' + avatar(a, 32) + 'Отвечает ' + esc(a.name) + '</span><a class="link-more" href="' + x.url + '"><span>Читать ответ полностью</span><svg width="16" height="16"><use href="#i-arrow"/></svg></a></div></div></div>' +
       '</div>';
     }).join('');
     $('#acc').addEventListener('click', function (e) {
       var q = e.target.closest('.acc__q'); if (!q) return;
       var it = q.parentNode, open = !it.classList.contains('is-open');
+      // открыт только один пункт: остальные сворачиваем
+      $$('.acc__item.is-open', this).forEach(function (o) { o.classList.remove('is-open'); $('.acc__q', o).setAttribute('aria-expanded', 'false'); });
       it.classList.toggle('is-open', open); q.setAttribute('aria-expanded', open);
     });
   }
@@ -279,7 +282,7 @@
         '<div class="person__ph">' + (a.photo ? '<img src="' + a.photo + '" alt="' + esc(a.name) + '" loading="lazy">' : '<span class="ini">SEO</span>') + '</div>' +
         '<b>' + esc(a.name) + '</b><span>' + t(a.role) + '</span>' +
         '<div class="person__stats"><div><b>' + posts.length + '</b>' + plural(posts.length, ['статья', 'статьи', 'статей']) + '</div><div><b>' + fmtViews(views).replace(' тыс.', 'K') + '</b>просмотров</div></div>' +
-        '<button class="btn btn--outline btn--sm btn--block" type="button" data-author="' + k + '">Статьи автора</button>' +
+        '<button class="btn btn--grad btn--sm btn--block" type="button" data-author="' + k + '">Статьи автора</button>' +
       '</div>';
     }).join('');
   }
@@ -436,6 +439,13 @@
     $('[data-close-slidein]').addEventListener('click', function () { slide.classList.remove('is-visible'); snooze('slidein', 3); });
     setTimeout(function () { showSlide('timer'); }, 60000);
 
+    // Кнопка «наверх»: появляется после первого экрана, прячется под окном консультации
+    var toTop = document.createElement('button');
+    toTop.className = 'to-top'; toTop.type = 'button'; toTop.setAttribute('aria-label', 'Наверх');
+    toTop.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+    toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); track('cta_click', { cta: 'to_top' }); });
+    document.body.appendChild(toTop);
+
     var ticking = false;
     window.addEventListener('scroll', function () {
       if (ticking) return; ticking = true;
@@ -444,6 +454,7 @@
         var y = window.pageYOffset;
         $('#header').classList.toggle('is-scrolled', y > 10);
         fab.classList.toggle('is-visible', y > hero.offsetHeight * .8 && !slide.classList.contains('is-visible'));
+        toTop.classList.toggle('is-visible', y > innerHeight && !slide.classList.contains('is-visible'));
         var depth = (y + innerHeight) / document.documentElement.scrollHeight;
         if (depth > .55) showSlide('scroll');
       });
@@ -487,6 +498,33 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModals(); $('#mnav').classList.remove('is-open'); document.body.style.overflow = ''; } });
     $('#loadMore').addEventListener('click', function () { renderFeed(true); track('feed_more'); });
     $('#sort').addEventListener('change', function () { state.sort = this.value; renderFeed(false); });
+    $$('.select select').forEach(dropdown);
+  }
+
+  /* ---------- Выпадающий список в стиле сайта поверх нативного select ---------- */
+  function dropdown(sel) {
+    var box = sel.parentNode, btn = document.createElement('button'), list = document.createElement('ul');
+    box.classList.add('dd');
+    btn.type = 'button'; btn.className = 'dd__btn'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+    list.className = 'dd__list'; list.setAttribute('role', 'listbox');
+    list.innerHTML = Array.prototype.map.call(sel.options, function (o) {
+      return '<li role="option"><button type="button" data-v="' + esc(o.value) + '">' + esc(o.text) + '</button></li>';
+    }).join('');
+    function sync() {
+      btn.textContent = sel.options[sel.selectedIndex].text;
+      $$('[data-v]', list).forEach(function (b) { var on = b.getAttribute('data-v') === sel.value; b.classList.toggle('is-sel', on); b.parentNode.setAttribute('aria-selected', on); });
+    }
+    function toggle(open) { box.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); }
+    btn.addEventListener('click', function () { toggle(!box.classList.contains('is-open')); });
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-v]'); if (!b) return;
+      toggle(false);
+      if (sel.value !== b.getAttribute('data-v')) { sel.value = b.getAttribute('data-v'); sync(); sel.dispatchEvent(new Event('change')); }
+    });
+    document.addEventListener('click', function (e) { if (!box.contains(e.target)) toggle(false); });
+    box.addEventListener('keydown', function (e) { if (e.key === 'Escape') { toggle(false); btn.focus(); } });
+    sel.classList.add('dd__native'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+    box.appendChild(btn); box.appendChild(list); sync();
   }
 
   /* ---------- Появление блоков при прокрутке ---------- */

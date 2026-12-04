@@ -717,3 +717,16 @@ ol.rank { margin: 0; padding: 0; list-style: none; }
   .feature .cover { aspect-ratio: 4 / 3; }
   .feature__body { padding: 10px 18px; }
 }
+
+/* В хиро слева бейдж «Статья месяца» — рубрику ставим справа */
+.feature .cover__tag { left: auto; right: 7%; }
+
+/* Сетка на тёмном фоне не нужна */
+.cover::after { display: none; }
+
+/* Кнопка «наверх» */
+.to-top { position: fixed; right: 24px; bottom: 24px; z-index: 69; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--grad); box-shadow: 0 12px 28px -10px rgba(139,44,245,.75); opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .3s, transform .3s, visibility .3s, box-shadow .2s; }
+.to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -10px rgba(139,44,245,.9); }
+.to-top svg { margin-top: -2px; }
+@media (max-width: 760px) { .to-top { right: 16px; bottom: 16px; width: 48px; height: 48px; } }
