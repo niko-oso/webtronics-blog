@@ -456,9 +456,9 @@ body { color: var(--text); font-feature-settings: 'cv11', 'ss01'; }
 .rubrics__sub:hover { background: var(--grad) border-box; color: #fff; box-shadow: 0 12px 26px -10px rgba(139, 44, 245, .8); }
 
 /* ---------- Ответы читателям: баланс колонок, читаемые поля ---------- */
-.qa { align-items: stretch; }
+.qa { align-items: start; }
 .acc { display: flex; flex-direction: column; gap: 14px; }
-.acc__item { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+.acc__item { flex: none; }
 .ask { position: sticky; align-self: start; padding: 34px 34px 30px; }
 .ask::before { height: 190px; -webkit-mask: linear-gradient(#000 30%, transparent 92%); mask: linear-gradient(#000 30%, transparent 92%); }
 .ask form { gap: 10px; margin-top: 22px; }
@@ -469,3 +469,7 @@ body { color: var(--text); font-feature-settings: 'cv11', 'ss01'; }
 .ask__note { display: none; }
 @media (max-width: 1080px) { .acc__item { flex: none; } .ask { position: relative; } }
 @media (max-width: 760px) { .dd__btn { width: 100%; } .dd__list { left: 0; } }
+
+/* «Читать полностью» в SEO-тексте — в стиле «Подписаться»: белая, градиентный контур, фирменный текст */
+.seo-text__toggle { height: 48px; padding: 0 28px; gap: 0; justify-content: center; border: 2px solid transparent; border-radius: 100px; background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; color: var(--violet); font-family: var(--font-head); font-size: 15px; font-weight: 700; box-shadow: 0 8px 20px -12px rgba(139, 44, 245, .55); }
+.seo-text__toggle:hover { background: var(--grad) border-box; color: #fff; box-shadow: 0 12px 26px -10px rgba(139, 44, 245, .8); }
