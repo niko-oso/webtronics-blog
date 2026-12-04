@@ -1,0 +1,157 @@
+/* У Manrope неразрывный пробел почти нулевой ширины — берём его из системного шрифта */
+@font-face { font-family: 'NbspFix'; src: local('Arial'), local('Helvetica'), local('Roboto'); unicode-range: U+00A0; }
+
+/* ==========================================================================
+   v2 — стилистика: глубокий фиолетовый вместо чёрного, мягкие тени-контуры,
+   светлый фон без серости, шрифты Manrope (заголовки) + Inter (текст).
+   Подключается поверх blog.css, структура не меняется.
+   ========================================================================== */
+
+:root {
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-head: 'NbspFix', 'Manrope', 'Inter', sans-serif;
+
+  --grad: linear-gradient(100deg, #8b2cf5 0%, #c92ae8 100%);
+  --grad-hover: linear-gradient(100deg, #7a1fe6 0%, #b41fd6 100%);
+  --violet: #8b2cf5;
+  --magenta: #c92ae8;
+  --violet-soft: #f3edff;
+
+  --ink: #17132b;
+  --text: #2a2640;
+  --muted: #65627a;
+  --muted-2: #9592a8;
+  --line: #ebe8f2;
+
+  --bg: #f8f7fc;          /* было серое #f3f3f7 */
+  --dark: #150f2b;        /* подвал, меню */
+  --dark-2: #211a3d;
+  --navy: #1a1236;        /* основа тёмных блоков */
+
+  --radius: 20px;
+  --radius-lg: 28px;
+  --shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(23, 19, 43, .04);
+  --shadow-hover: 0 0 0 1px #e2dcf2, 0 18px 40px -18px rgba(76, 36, 160, .28);
+}
+
+/* Глубокий тёмный фон: фиолетовая «бархатная» основа + мягкое свечение + зерно */
+:root {
+  --dark-surface:
+    radial-gradient(70% 90% at 100% 0%, rgba(139, 44, 245, .34) 0%, transparent 60%),
+    radial-gradient(60% 80% at 0% 100%, rgba(201, 42, 232, .16) 0%, transparent 60%),
+    linear-gradient(160deg, #221743 0%, #1a1236 45%, #130d29 100%);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body { color: var(--text); font-feature-settings: 'cv11', 'ss01'; }
+
+/* ---------- Типографика ---------- */
+.h2, .hero h1, .feature__title, .card__title, .big-card .card__title, .popular__head h3,
+.route h3, .magnet h3, .audit__card h3, .ask h3, .sub h3, .modal h2, .quiz__step h3,
+.case__top b, .person b, .footer h4, .card--promo h3, .doc__title, .mnav__title,
+.hero__stats b, .ba dt, .client__res b, .client__logo, .logo__name, .cover__key, .rank a::before, .badges b {
+  font-family: var(--font-head);
+}
+.h2 { font-size: 38px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.h2-bar::after { width: 44px; height: 3px; margin-top: 18px; }
+.sec-head__sub, .lead { color: var(--muted); }
+.hero h1 { font-weight: 800; letter-spacing: -.028em; line-height: 1.05; }
+.hero h1 .pill { border-width: 1.5px; border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.06); }
+.card__title { font-weight: 700; letter-spacing: -.012em; font-size: 18px; }
+.big-card .card__title { font-size: 26px; letter-spacing: -.02em; }
+.feature__title { font-weight: 700; letter-spacing: -.015em; }
+.route h3, .magnet h3, .sub h3, .ask h3, .audit__card h3 { font-weight: 700; letter-spacing: -.02em; }
+.modal h2 { font-weight: 700; letter-spacing: -.025em; }
+.card__ex, .acc__a p, .route ol li { color: var(--muted); }
+.card__cat, .route__who { letter-spacing: .01em; }
+.cover__key { font-weight: 800; letter-spacing: -.04em; }
+
+/* ---------- Кнопки: без «неонового» свечения ---------- */
+.btn { font-family: var(--font-head); font-weight: 700; letter-spacing: -.005em; }
+.btn--grad { box-shadow: 0 8px 20px -10px rgba(139, 44, 245, .7); }
+.btn--grad:hover { box-shadow: 0 10px 24px -10px rgba(139, 44, 245, .85); }
+.btn--outline { box-shadow: inset 0 0 0 1.5px #d9c8fb; }
+.btn--outline:hover { box-shadow: inset 0 0 0 1.5px var(--violet); background: #faf7ff; }
+.btn--tg { box-shadow: 0 8px 20px -10px rgba(42, 163, 224, .8); }
+.chip.is-active { box-shadow: none; }
+
+/* ---------- Светлые секции: вместо серой подложки — почти белый с лёгким оттенком ---------- */
+.section--gray { background: var(--bg); }
+.chip { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.chip:hover { box-shadow: inset 0 0 0 1px #d9c8fb; }
+.rubrics { background: rgba(255,255,255,.88); border-bottom-color: var(--line); }
+.tabs { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.tabs button.is-active { box-shadow: 0 1px 3px rgba(23,19,43,.08), 0 0 0 1px var(--line); }
+.field--gray { background: #fbfafe; box-shadow: inset 0 0 0 1px var(--line); }
+.opt { background: #fbfafe; box-shadow: inset 0 0 0 1px var(--line); }
+.tags a { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.select select { box-shadow: inset 0 0 0 1px var(--line); }
+.route__bar { background: #f0edf7; }
+.ba > div { background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.ba > div:last-child { background: var(--dark-surface); box-shadow: none; }
+.case__logo { background: #17132b; }
+.acc__item { box-shadow: var(--shadow); }
+.header.is-scrolled { box-shadow: 0 1px 0 var(--line); }
+
+/* ---------- Карточки: контур вместо размытой тени ---------- */
+.card, .big-card, .popular, .route, .person, .client, .case, .ask, .empty { box-shadow: var(--shadow); }
+.card:hover, .route:hover, .person:hover, .big-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+.card .cover, .big-card .cover { border-bottom: 1px solid rgba(255,255,255,.04); }
+.person__ph { background: linear-gradient(135deg, #c9b3fb, #e9b5f5); }
+
+/* ---------- Тёмные блоки: единая фиолетовая поверхность ---------- */
+.promo { background: #1a1236; }
+.promo::before { background: radial-gradient(500px 90px at 25% 50%, rgba(139,44,245,.4), transparent 70%), radial-gradient(400px 90px at 80% 50%, rgba(201,42,232,.22), transparent 70%); }
+
+.hero, .dark, .magnet, .sub, .modal__art { background: var(--grain), var(--dark-surface); }
+.hero__bg { background:
+    radial-gradient(640px 460px at 88% 18%, rgba(139, 44, 245, .45), transparent 70%),
+    radial-gradient(520px 420px at 0% 100%, rgba(201, 42, 232, .18), transparent 70%); }
+.hero__bg::after { background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(70% 80% at 70% 30%, #000, transparent); -webkit-mask-image: radial-gradient(70% 80% at 70% 30%, #000, transparent); }
+.hero__text, .audit__text, .sub p, .magnet p { color: rgba(236, 232, 255, .72); }
+.hero__kicker, .search__tags button, .badges span, .feature, .audit__card {
+  background: rgba(255,255,255,.05);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.1);
+}
+.search__box { box-shadow: 0 16px 40px -16px rgba(10, 4, 30, .6); }
+.feature { backdrop-filter: none; }
+.feature:hover { background: rgba(255,255,255,.08); }
+.audit__card { background: rgba(255,255,255,.05); backdrop-filter: blur(12px); }
+.dark::before { background: none; }
+.magnet::before, .sub::before { background: none; }
+.sub__col + .sub__col { border-color: rgba(255,255,255,.08); }
+.sub__ico { box-shadow: none; }
+.footer { background: var(--grain), #150f2b; }
+.footer__top { border-bottom-color: rgba(255,255,255,.07); }
+.footer__badges span { background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+.mnav { background: #150f2b; }
+.cookie { background: #1f1740; box-shadow: 0 16px 40px -12px rgba(10,4,30,.5); }
+.modal { background: rgba(21, 15, 43, .55); }
+.expert img { box-shadow: 0 0 0 2px rgba(201,42,232,.7); }
+
+/* Калькулятор в ленте: тёмная карточка с акцентом вместо сплошного розового */
+.card--promo { background: var(--grain), var(--dark-surface); }
+.card--promo__deco { border-color: rgba(201,42,232,.18); }
+.promo-steps li { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.card--promo .btn { color: var(--ink); }
+
+/* ---------- Обложки статей в новой палитре ---------- */
+.cover { background: #1a1236; }
+.cover::before { filter: blur(26px); opacity: .75; }
+.cover::after { background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 40px 40px; }
+.cover[data-cat="seo"]       { --c1: #5b3bff; --c2: #a63cf5; }
+.cover[data-cat="marketing"] { --c1: #c92ae8; --c2: #6a3cf5; }
+.cover[data-cat="business"]  { --c1: #3d63ff; --c2: #7b5cff; }
+.cover[data-cat="it"]        { --c1: #4b3bff; --c2: #2f8cff; }
+.cover[data-cat="answer"]    { --c1: #a63cf5; --c2: #e0499e; }
+.cover__icon { background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.cover__mark { opacity: .3; }
+
+/* Плавающие элементы — мягче */
+.gift-fab, .slidein { box-shadow: 0 0 0 1px var(--line), 0 20px 44px -16px rgba(40, 20, 90, .35); }
+.doc__page { box-shadow: 0 24px 50px -20px rgba(0,0,0,.55); }
+
+@media (max-width: 760px) {
+  .h2 { font-size: 28px; }
+  .big-card .card__title { font-size: 21px; }
+}

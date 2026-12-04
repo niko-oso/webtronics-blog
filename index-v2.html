@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Блог Webtronics — практика SEO и digital-маркетинга</title>
+<meta name="description" content="Блог digital-агентства Webtronics: SEO, интернет-маркетинг, разработка и бизнес. Разборы, чек-листы и ответы экспертов с 15-летним опытом.">
+<link rel="canonical" href="https://webtronics.ru/blog/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Блог Webtronics — практика SEO и digital-маркетинга">
+<meta property="og:description" content="Разборы, чек-листы и ответы экспертов. Без воды, только то, что работает.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/blog.css">
+<link rel="stylesheet" href="assets/css/blog-v2.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Blog","name":"Блог Webtronics","url":"https://webtronics.ru/blog/","publisher":{"@type":"Organization","name":"Webtronics","url":"https://webtronics.ru/"}}
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9b22f2"/><stop offset="1" stop-color="#e112e4"/></linearGradient>
+    <linearGradient id="lgu" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="0"><stop offset="0" stop-color="#9b22f2"/><stop offset="1" stop-color="#e112e4"/></linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 40 46"><g fill="none" stroke="url(#lgu)" stroke-width="4.4" stroke-linejoin="round"><path d="M3.4 15.4V12.8L20 3.2l16.6 9.6v2.6"/><path d="M3.4 17.6v15.6L20 42.8l16.6-9.6V17.6"/><path d="M20 3.2v18.2M20 23.6v19.2"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bookmark-f" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="currentColor"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8C10 4 6 4 7 6.5S12 8 12 8zM12 8c2-4 6-4 5-1.5S12 8 12 8z"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="M20.7 4.3 2.9 11.2c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.7 5.3c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14c.3-1.3-.5-1.8-1.4-1.4zM8.9 14l8.8-5.6c.4-.3.8-.1.5.2l-7.3 6.6-.3 3.1L8.9 14z" fill="#fff"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm4.4 12.4c-.2.5-1.1 1-1.6 1.1-.4 0-.9.1-2.9-.7-2.5-1-4-3.5-4.2-3.7-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.5.1.3.6 1 1.3 1.6.9.8 1.6 1 1.9 1.1.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.6-.2 1.1z" fill="#fff"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- 1. Промо-полоса: главное предложение, закрывается и запоминается -->
+<div class="promo" id="promo">
+  <div class="promo__in">
+    <span class="promo__gift" aria-hidden="true">🎁</span>
+    <span><b>Бесплатный экспресс-аудит сайта</b><span class="promo__txt-long">: найдём 20&nbsp;точек роста и&nbsp;пришлём отчёт за&nbsp;48&nbsp;часов</span></span>
+    <a class="promo__cta" href="#audit" data-track="promo_bar">Получить</a>
+    <button class="promo__close" type="button" aria-label="Закрыть" data-close-promo><svg width="14" height="14"><use href="#i-close"/></svg></button>
+  </div>
+</div>
+
+<!-- 2. Шапка — как на новом сайте (Figma) -->
+<header class="header" id="header">
+  <div class="container header__in">
+    <a class="logo" href="https://webtronics.ru/" aria-label="Webtronics — на главную">
+      <svg class="logo__mark"><use href="#logo"/></svg>
+      <span><span class="logo__name">WEBTRONICS</span><span class="logo__sub">Digital-агентство полного цикла</span></span>
+    </a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="https://webtronics.ru/about">О&nbsp;нас</a>
+      <button type="button">Услуги <i class="caret"></i></button>
+      <a href="https://webtronics.ru/cases">Кейсы</a>
+      <button type="button">Партнерам <i class="caret"></i></button>
+      <a href="https://webtronics.ru/contacts">Контакты</a>
+      <a href="/blog/" class="is-active" aria-current="page">Блог</a>
+    </nav>
+    <div class="header__contacts">
+      <div class="msgr">
+        <a class="wa" href="#" aria-label="WhatsApp"><svg width="17" height="17"><use href="#i-wa"/></svg></a>
+        <a class="tg" href="#" aria-label="Telegram"><svg width="16" height="16"><use href="#i-tg"/></svg></a>
+      </div>
+      <div class="header__phone"><a href="tel:+74954144055">+7 (495) 414 40 55</a><a href="mailto:sale@webtronics.ru">sale@webtronics.ru</a></div>
+      <button class="btn btn--grad btn--sm" type="button" data-open="callback">Заказать звонок</button>
+      <button class="burger" type="button" aria-label="Меню" data-open-menu><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" aria-hidden="true">
+  <div class="mnav__top">
+    <a class="logo logo--light" href="https://webtronics.ru/"><svg class="logo__mark"><use href="#logo"/></svg><span><span class="logo__name">WEBTRONICS</span><span class="logo__sub">Digital-агентство полного цикла</span></span></a>
+    <button class="mnav__close" type="button" aria-label="Закрыть меню" data-close-menu><svg width="18" height="18"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="mnav__title">Меню</div>
+  <ul class="mnav__list">
+    <li><a href="https://webtronics.ru/about">О&nbsp;нас</a></li>
+    <li><a href="#">Услуги</a></li>
+    <li><a href="https://webtronics.ru/cases">Кейсы</a></li>
+    <li><a href="#">Партнерам</a></li>
+    <li><a href="https://webtronics.ru/contacts">Контакты</a></li>
+    <li><a href="/blog/" style="color:#d36bff">Блог</a></li>
+  </ul>
+  <div class="mnav__bottom">
+    <a href="tel:+74954144055" style="font-size:20px;font-weight:600">+7 (495) 414 40 55</a>
+    <a href="mailto:sale@webtronics.ru" style="color:rgba(255,255,255,.7)">sale@webtronics.ru</a>
+    <button class="btn btn--grad" type="button" data-open="callback">Заказать звонок</button>
+  </div>
+</div>
+
+<main>
+<!-- 3. Хиро: позиционирование + поиск + статья недели -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="container hero__in">
+    <div>
+      <nav class="crumbs" aria-label="Хлебные крошки"><a href="https://webtronics.ru/">Главная</a><span>/</span><span>Блог</span></nav>
+      <div class="hero__kicker"><i></i>Новые статьи каждую неделю</div>
+      <h1>Блог Webtronics:<br>SEO и&nbsp;маркетинг <span class="pill">без&nbsp;воды</span></h1>
+      <p class="hero__text">Разборы, чек-листы и&nbsp;ответы экспертов, которые 15&nbsp;лет продвигают бизнес в&nbsp;Яндексе и&nbsp;Google. Только то, что можно применить уже сегодня.</p>
+
+      <form class="search" role="search" id="search" autocomplete="off">
+        <div class="search__box">
+          <svg width="22" height="22"><use href="#i-search"/></svg>
+          <label class="visually-hidden" for="q">Поиск по блогу</label>
+          <input id="q" type="search" placeholder="Найти статью: например, «стоимость SEO»">
+          <button class="btn btn--grad" type="submit" aria-label="Найти"><svg width="20" height="20" class="only-m"><use href="#i-search"/></svg><span>Найти</span></button>
+        </div>
+        <div class="search__drop" id="searchDrop" role="listbox"></div>
+        <div class="search__tags"><span>Часто ищут:</span><span id="hints" style="display:contents"></span></div>
+      </form>
+
+      <div class="hero__stats" id="heroStats"></div>
+    </div>
+    <div id="featured"></div>
+  </div>
+</section>
+
+<!-- 4. Липкая панель рубрик -->
+<div class="rubrics" id="rubrics">
+  <div class="container rubrics__in">
+    <div class="chips" id="chips" role="tablist" aria-label="Рубрики"></div>
+    <button class="btn btn--outline btn--sm rubrics__sub" type="button" data-open="subscribe">Подписаться</button>
+  </div>
+</div>
+
+<!-- 5. Главное: бенто + популярное -->
+<section class="section section--gray" id="top">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <div><h2 class="h2 h2-bar">Главное в&nbsp;блоге</h2></div>
+    </div>
+    <div class="top">
+      <div class="top__main" id="topMain"></div>
+      <aside class="popular" data-reveal>
+        <div class="popular__head">
+          <h3>Популярное</h3>
+          <div class="tabs" role="tablist">
+            <button type="button" class="is-active" data-pop="month">За&nbsp;месяц</button>
+            <button type="button" data-pop="all">За&nbsp;всё время</button>
+          </div>
+        </div>
+        <ol class="rank" id="rank"></ol>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Маршруты чтения: сегментация по ролям -->
+<section class="section" id="routes">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <div>
+        <h2 class="h2 h2-bar">С&nbsp;чего начать</h2>
+        <p class="sec-head__sub">Подборки статей под вашу задачу. Отмечаем прочитанное, чтобы вы&nbsp;не&nbsp;потерялись.</p>
+      </div>
+      <button class="link-more" type="button" data-open="quiz"><span>Подобрать под мою задачу</span><svg width="16" height="16"><use href="#i-arrow"/></svg></button>
+    </div>
+    <div class="routes" id="routesList"></div>
+  </div>
+</section>
+
+<!-- 7. Лента с фильтром, лид-магнитом и калькулятором -->
+<section class="section section--gray" id="feed">
+  <div class="container">
+    <div class="feed-head" data-reveal>
+      <h2 class="h2 h2-bar" id="feedTitle">Свежие статьи</h2>
+      <div class="feed-head__r">
+        <div class="select">
+          <label class="visually-hidden" for="sort">Сортировка</label>
+          <select id="sort"><option value="new">Сначала новые</option><option value="pop">Сначала популярные</option><option value="short">Быстро прочитать</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="feed-more" id="feedMore">
+      <small id="feedCount"></small>
+      <div class="progress-line"><i id="feedProgress"></i></div>
+      <button class="btn btn--outline" type="button" id="loadMore">Показать ещё</button>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Экспресс-аудит: главная конверсия блога -->
+<section class="section dark" id="audit">
+  <div class="container audit">
+    <div data-reveal>
+      <h2 class="h2 h2--light h2-bar">Прочитали, как надо? Проверим, как у&nbsp;вас</h2>
+      <p class="audit__text">Специалист Webtronics бесплатно посмотрит ваш сайт и&nbsp;пришлёт короткий отчёт: что мешает росту и&nbsp;что исправить в&nbsp;первую очередь.</p>
+      <ul class="audit__checks">
+        <li><span class="tick"><svg width="12" height="12"><use href="#i-tick"/></svg></span><span>Технические ошибки и&nbsp;скорость загрузки</span></li>
+        <li><span class="tick"><svg width="12" height="12"><use href="#i-tick"/></svg></span><span>Позиции и&nbsp;видимость против 3&nbsp;конкурентов</span></li>
+        <li><span class="tick"><svg width="12" height="12"><use href="#i-tick"/></svg></span><span>Коммерческие факторы и&nbsp;точки потери заявок</span></li>
+        <li><span class="tick"><svg width="12" height="12"><use href="#i-tick"/></svg></span><span>Аналитика собственным сервисом <a href="https://webtronica.io/" style="color:#e46bff;text-decoration:underline">Webtronica.io</a></span></li>
+      </ul>
+      <div class="badges">
+        <span><b>15&nbsp;лет</b>в&nbsp;SEO</span>
+        <span><b>200+</b>проектов</span>
+        <span><b>9 из&nbsp;10</b>клиентов по&nbsp;рекомендации</span>
+      </div>
+    </div>
+    <div class="audit__card" data-reveal>
+      <div class="expert">
+        <img src="assets/img/team/chernousov.png" alt="Андрей Черноусов" width="56" height="56" loading="lazy">
+        <div><b>Андрей Черноусов</b><span>Генеральный директор, лично проверяет отчёты</span></div>
+      </div>
+      <h3>Экспресс-аудит за&nbsp;48&nbsp;часов</h3>
+      <form data-form="audit" novalidate>
+        <label class="field field--phone"><span class="field__label">Номер телефона *</span><i class="flag"></i><input type="tel" name="phone" required inputmode="tel" value="+7 "></label>
+        <label class="field"><span class="field__label">Адрес сайта *</span><input type="text" name="site" required placeholder="example.ru"></label>
+        <button class="btn btn--grad btn--block" type="submit">Заказать аудит бесплатно</button>
+        <p class="consent consent--light">Нажимая на&nbsp;кнопку, вы&nbsp;даете согласие на&nbsp;обработку персональных данных согласно <a href="https://webtronics.ru/privacy-policy/">политике конфиденциальности</a></p>
+      </form>
+      <div class="success"><div class="success__ico"><svg width="32" height="32"><use href="#i-tick"/></svg></div><h3>Заявка принята</h3><p style="color:rgba(255,255,255,.7)">Свяжемся в&nbsp;течение рабочего дня и&nbsp;уточним задачу.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Ответы читателям: вовлечение + сбор тем для контента -->
+<section class="section section--gray" id="qa">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <div>
+        <h2 class="h2 h2-bar">Ответы читателям</h2>
+        <p class="sec-head__sub">Вы&nbsp;спрашиваете, эксперты Webtronics отвечают. Лучшие вопросы разбираем в&nbsp;отдельных статьях.</p>
+      </div>
+      <a class="link-more" href="https://webtronics.ru/blog/category/answer/"><span>Все ответы</span><svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="qa">
+      <div class="acc" id="acc"></div>
+      <div class="ask" data-reveal>
+        <h3>Задайте свой вопрос</h3>
+        <p>Ответим лично в&nbsp;течение 2&nbsp;рабочих дней, а&nbsp;интересный вопрос разберём в&nbsp;блоге.</p>
+        <form data-form="question" novalidate>
+          <label class="field field--gray"><span class="field__label">Ваше имя</span><input type="text" name="name"></label>
+          <label class="field field--gray field--area"><span class="field__label">Вопрос *</span><textarea name="question" required></textarea></label>
+          <label class="field field--gray"><span class="field__label">E-mail или Telegram для ответа *</span><input type="text" name="contact" required></label>
+          <button class="btn btn--grad btn--block" type="submit">Отправить вопрос</button>
+          <p class="consent">Нажимая на&nbsp;кнопку, вы&nbsp;даете согласие на&nbsp;обработку персональных данных согласно <a href="https://webtronics.ru/privacy-policy/">политике конфиденциальности</a></p>
+        </form>
+        <div class="success"><div class="success__ico"><svg width="32" height="32"><use href="#i-tick"/></svg></div><h3>Вопрос у&nbsp;экспертов</h3><p>Ответ придёт на&nbsp;указанный контакт.</p></div>
+        <div class="ask__note"><span>💬</span><span>Уже ответили на&nbsp;<b>140+</b> вопросов читателей</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Кейсы: доказательство, что советы работают -->
+<section class="section" id="cases">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <div>
+        <h2 class="h2 h2-bar">Советы из&nbsp;блога в&nbsp;деле</h2>
+        <p class="sec-head__sub">Те&nbsp;же подходы, о&nbsp;которых пишем, мы&nbsp;применяем в&nbsp;проектах клиентов.</p>
+      </div>
+      <a class="link-more" href="https://webtronics.ru/cases"><span>Смотреть все кейсы</span><svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="cases">
+      <article class="case" data-reveal>
+        <div class="case__top">
+          <div class="case__logo">VERRA</div>
+          <div><b>Крупный салон автомобилей с&nbsp;пробегом в&nbsp;Перми</b><span>Комплексное SEO-продвижение</span></div>
+        </div>
+        <div class="ba">
+          <div><h4>До</h4><dl><div><dt>292</dt><dd>заявки</dd></div><div><dt>8&nbsp;934</dt><dd>визита</dd></div></dl></div>
+          <div><h4>После</h4><dl><div><dt>608</dt><dd>заявок</dd></div><div><dt>25&nbsp;864</dt><dd>визита</dd></div></dl></div>
+        </div>
+        <svg class="spark" viewBox="0 0 600 110" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b324f0" stop-opacity=".28"/><stop offset="1" stop-color="#b324f0" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0 96 L40 92 L80 94 L120 88 L160 90 L200 84 L240 86 L280 76 L320 78 L360 64 L400 58 L440 44 L480 48 L520 30 L560 22 L600 10 L600 110 L0 110Z" fill="url(#sg)"/>
+          <path d="M0 96 L40 92 L80 94 L120 88 L160 90 L200 84 L240 86 L280 76 L320 78 L360 64 L400 58 L440 44 L480 48 L520 30 L560 22 L600 10" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+        <a class="btn btn--grad btn--sm" href="https://webtronics.ru/cases" style="justify-self:start">Смотреть кейс</a>
+      </article>
+      <div class="clients">
+        <div class="client" data-reveal><div class="client__logo">Модульбанк</div><p>Первый цифровой банк для&nbsp;предпринимателей</p><div class="client__res"><b class="grad-text">×3</b><span>органический трафик</span></div></div>
+        <div class="client" data-reveal><div class="client__logo">МодульКасса</div><p>Онлайн-касса для&nbsp;розницы и&nbsp;интернет-магазинов</p><div class="client__res"><b class="grad-text">ТОП-10</b><span>по&nbsp;ключевым запросам</span></div></div>
+        <div class="client" data-reveal><div class="client__logo">ВЫИСКАЛИ</div><p>Онлайн-журнал одной из&nbsp;крупнейших страховых компаний ВСК</p><div class="client__res"><b class="grad-text">+180%</b><span>визитов из&nbsp;поиска</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Эксперты: авторство (E-E-A-T) и доверие -->
+<section class="section section--gray" id="experts">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <div>
+        <h2 class="h2 h2-bar">Авторы блога</h2>
+        <p class="sec-head__sub">Пишут практики, которые каждый день ведут проекты клиентов, а&nbsp;не&nbsp;копирайтеры по&nbsp;заданию.</p>
+      </div>
+    </div>
+    <div class="experts" id="expertsList"></div>
+  </div>
+</section>
+
+<!-- 12. Подписка: Telegram + e-mail дайджест -->
+<section class="section" id="subscribe">
+  <div class="container">
+    <div class="sub" data-reveal>
+      <div class="sub__col">
+        <div class="sub__ico" style="background:#2aa3e0"><svg width="28" height="28"><use href="#i-tg"/></svg></div>
+        <h3>Telegram-канал Webtronics</h3>
+        <p>Короткие разборы, обновления поисковиков и&nbsp;кейсы. 2–3&nbsp;поста в&nbsp;неделю.</p>
+        <ul>
+          <li><span class="tick"><svg width="12" height="12"><use href="#i-tick"/></svg></span><span>Новости алгоритмов Яндекса и&nbsp;Google с&nbsp;комментариями</span></li>
+          <li><span class="tick"><svg width="12" height="12"><use href="#i-tick"/></svg></span><span>Закреплённый пост с&nbsp;подборкой чек-листов</span></li>
+        </ul>
+        <a class="btn btn--tg" href="#" data-track="tg_subscribe"><svg width="20" height="20"><use href="#i-tg"/></svg>Подписаться в&nbsp;Telegram</a>
+      </div>
+      <div class="sub__col">
+        <div class="sub__ico" style="background:var(--grad)"><svg width="26" height="26"><use href="#i-mail"/></svg></div>
+        <h3>Дайджест на&nbsp;почту</h3>
+        <p>Одно письмо раз в&nbsp;две недели: лучшие статьи и&nbsp;новые материалы. Без спама.</p>
+        <ul>
+          <li><span class="tick"><svg width="12" height="12"><use href="#i-tick"/></svg></span><span>В&nbsp;подарок: чек-лист «SEO-аудит за&nbsp;1&nbsp;час»</span></li>
+          <li><span class="tick"><svg width="12" height="12"><use href="#i-tick"/></svg></span><span>Отписаться можно в&nbsp;один клик</span></li>
+        </ul>
+        <form data-form="digest" novalidate>
+          <label class="field"><span class="field__label">Ваш e-mail *</span><input type="email" name="email" required></label>
+          <button class="btn btn--grad" type="submit">Подписаться</button>
+        </form>
+        <div class="success" style="text-align:left"><h3>Готово!</h3><p style="color:rgba(255,255,255,.7)">Проверьте почту: там письмо с&nbsp;подтверждением и&nbsp;чек-лист.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. SEO-текст и теги (как в Figma) -->
+<section class="section section--tight" style="padding-top:0">
+  <div class="container">
+    <h2 class="h2" style="font-size:28px;margin-bottom:20px">Блог о&nbsp;SEO и&nbsp;интернет-маркетинге</h2>
+    <div class="seo-text" id="seoText">
+      <div class="seo-text__body">
+        <p>Блог digital-агентства Webtronics — это практические материалы о&nbsp;продвижении сайтов в&nbsp;Яндексе и&nbsp;Google, контекстной рекламе, разработке и&nbsp;управлении интернет-бизнесом. Статьи пишут специалисты, которые ведут проекты клиентов с&nbsp;2010&nbsp;года.</p>
+        <p>Здесь вы&nbsp;найдёте пошаговые инструкции по&nbsp;SEO-оптимизации, разборы алгоритмов поисковых систем, чек-листы для&nbsp;самостоятельного аудита, обзоры цен на&nbsp;продвижение и&nbsp;разработку, а&nbsp;также ответы на&nbsp;вопросы читателей. Материалы регулярно обновляются вслед за&nbsp;изменениями поисковиков.</p>
+        <p>Если нужна помощь с&nbsp;вашим проектом, закажите бесплатный экспресс-аудит: специалист проверит сайт и&nbsp;подскажет, с&nbsp;чего начать рост.</p>
+      </div>
+      <button class="link-more seo-text__toggle" type="button" data-seo-toggle><span>Читать полностью</span></button>
+    </div>
+    <div class="tags" id="tags"></div>
+  </div>
+</section>
+</main>
+
+<!-- 14. Подвал — как на новом сайте (Figma) -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <a class="logo logo--light" href="https://webtronics.ru/"><svg class="logo__mark"><use href="#logo"/></svg><span><span class="logo__name">WEBTRONICS</span><span class="logo__sub">Digital-агентство полного цикла</span></span></a>
+      <div class="header__contacts">
+        <div class="msgr" style="display:flex">
+          <a class="wa" href="#" aria-label="WhatsApp"><svg width="17" height="17"><use href="#i-wa"/></svg></a>
+          <a class="tg" href="#" aria-label="Telegram"><svg width="16" height="16"><use href="#i-tg"/></svg></a>
+        </div>
+        <div class="header__phone"><a href="tel:+74954144055">+7 (495) 414 40 55</a><a href="mailto:sale@webtronics.ru">sale@webtronics.ru</a></div>
+        <button class="btn btn--grad btn--sm" type="button" data-open="callback">Заказать звонок</button>
+      </div>
+    </div>
+    <div class="footer__cols">
+      <div><h4>Меню</h4><ul><li><a href="#">О&nbsp;нас</a></li><li><a href="#">Кейсы</a></li><li><a href="#">Партнерам</a></li><li><a href="#">Контакты</a></li><li><a href="/blog/">Блог</a></li></ul></div>
+      <div><h4>Разработка сайтов</h4><ul>
+        <li><a href="https://webtronics.ru/online-store-creating">Разработка интернет-магазина под&nbsp;ключ</a></li>
+        <li><a href="https://webtronics.ru/website">Создание сайта под&nbsp;ключ</a></li>
+        <li><a href="https://webtronics.ru/site-in-tilda">Создание сайтов на&nbsp;Тильде</a></li>
+        <li><a href="https://webtronics.ru/site_in_wordpress">Создание сайтов на&nbsp;Wordpress</a></li>
+        <li><a href="https://webtronics.ru/cms-wordpress">Разработка интернет-магазина на&nbsp;Wordpress</a></li>
+        <li><a href="https://webtronics.ru/cms-opencart">Разработка интернет-магазина на&nbsp;Opencart</a></li>
+        <li><a href="https://webtronics.ru/cms-bitrix">Разработка интернет-магазина на&nbsp;1С-Битрикс</a></li>
+        <li><a href="https://webtronics.ru/cms-insales">Разработка интернет-магазина на&nbsp;InSales</a></li>
+        <li><a href="https://webtronics.ru/razrabotka-lichnogo-kabineta">Разработка личного кабинета для&nbsp;сайта</a></li>
+      </ul></div>
+      <div>
+        <h4>Разработка мобильных приложений и&nbsp;веб-сервисов</h4><ul><li><a href="https://webtronics.ru/app-pod-android">Приложение под&nbsp;Android</a></li><li><a href="https://webtronics.ru/app-pod-ios">Приложение под&nbsp;iOS</a></li></ul>
+        <h4 class="footer__col-gap">Продвижение и&nbsp;реклама</h4><ul>
+          <li><a href="https://webtronics.ru/prodvizhenie-sajtov">Продвижение сайтов</a></li>
+          <li><a href="https://webtronics.ru/seo-audit">SEO-аудит сайта</a></li>
+          <li><a href="https://webtronics.ru/context">Контекстная реклама</a></li>
+          <li><a href="https://webtronics.ru/online-store-promotion">Комплексное продвижение интернет-магазина</a></li>
+          <li><a href="https://webtronics.ru/consultation">Консультация по&nbsp;продвижению бизнеса в&nbsp;интернете</a></li>
+          <li><a href="https://webtronics.ru/support_site">Комплексная поддержка сайтов</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Блокчейн технологии</h4><ul><li><a href="https://webtronics.ru/blockchain">Разработка и&nbsp;продвижение блокчейн-проектов</a></li><li><a href="https://webtronics.ru/cryptoexchange">Разработка криптовалютных бирж</a></li></ul>
+        <h4 class="footer__col-gap">Разработка систем управления</h4><ul><li><a href="https://webtronics.ru/razrabotka-crm-sistemy">Разработка CRM-системы</a></li><li><a href="https://webtronics.ru/razrabotka-erp-sistemy">Разработка ERP-систем</a></li></ul>
+      </div>
+    </div>
+    <div class="footer__badges">
+      <span>Являемся резидентом <b>astana hub</b></span>
+      <span>Аккредитованы в&nbsp;<b>минцифры</b></span>
+      <span>Являемся резидентом <b style="color:#9be34a">Сколково</b></span>
+    </div>
+    <div class="footer__bottom">
+      <span>Webtronics © 2010–<span id="year">2026</span></span>
+      <a href="https://webtronics.ru/privacy-policy/">Политика конфиденциальности</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Плавающие элементы ===== -->
+<button class="gift-fab" type="button" id="giftFab" data-open="magnet" aria-label="Забрать подарок">
+  <span class="gift-fab__ico"><svg width="22" height="22"><use href="#i-gift"/></svg></span>
+  <span class="gift-fab__txt">Забрать чек-лист</span>
+</button>
+
+<aside class="slidein" id="slidein" aria-live="polite">
+  <button class="slidein__close" type="button" aria-label="Закрыть" data-close-slidein><svg width="14" height="14"><use href="#i-close"/></svg></button>
+  <div class="slidein__head">
+    <img src="assets/img/team/albina.png" alt="" width="52" height="52">
+    <div><b>Альбина Григорян</b><span><i></i>Менеджер проектов, онлайн</span></div>
+  </div>
+  <div class="slidein__msg">Читаете про SEO? Могу за&nbsp;15&nbsp;минут по&nbsp;телефону подсказать, с&nbsp;чего начать именно вашему сайту. Это бесплатно 🙂</div>
+  <button class="btn btn--grad btn--block" type="button" data-open="callback" data-track="slidein">Получить консультацию</button>
+</aside>
+
+<div class="cookie" id="cookie">
+  <span>Мы&nbsp;используем cookie, чтобы сайт работал лучше. Продолжая пользоваться сайтом, вы&nbsp;соглашаетесь с&nbsp;<a href="https://webtronics.ru/privacy-policy/">политикой конфиденциальности</a>.</span>
+  <button class="btn btn--grad" type="button" data-cookie-ok>Хорошо</button>
+</div>
+
+<!-- Окно: обратный звонок (Figma «Форма») -->
+<div class="modal" id="m-callback" role="dialog" aria-modal="true" aria-labelledby="t-callback">
+  <div class="modal__box">
+    <button class="modal__close" type="button" aria-label="Закрыть" data-close><svg width="20" height="20"><use href="#i-close"/></svg></button>
+    <h2 id="t-callback">Получите бесплатную консультацию</h2>
+    <p class="modal__sub">Оставьте заявку, и&nbsp;мы&nbsp;вам перезвоним</p>
+    <form data-form="callback" novalidate>
+      <label class="field field--gray"><span class="field__label">Ваше имя:</span><input type="text" name="name"></label>
+      <label class="field field--gray field--phone"><span class="field__label">Номер телефона *</span><i class="flag"></i><input type="tel" name="phone" required inputmode="tel" value="+7 "></label>
+      <button class="btn btn--grad btn--block" type="submit">Отправить заявку</button>
+    </form>
+    <p class="consent">Нажимая на&nbsp;кнопку, вы&nbsp;даете согласие на&nbsp;обработку ваших персональных данных, согласно <a href="https://webtronics.ru/privacy-policy/">политике конфиденциальности</a></p>
+    <div class="success"><div class="success__ico"><svg width="32" height="32"><use href="#i-tick"/></svg></div><h2>Спасибо!</h2><p>Перезвоним в&nbsp;течение 15&nbsp;минут в&nbsp;рабочее время.</p></div>
+  </div>
+</div>
+
+<!-- Окно: лид-магнит (подарок / уход со страницы) -->
+<div class="modal" id="m-magnet" role="dialog" aria-modal="true" aria-labelledby="t-magnet">
+  <div class="modal__box modal__box--split">
+    <div class="modal__art">
+      <div class="doc">
+        <div class="doc__page doc__page--back"></div>
+        <div class="doc__page">
+          <div class="doc__brand"><svg width="12" height="14"><use href="#logo"/></svg>WEBTRONICS</div>
+          <div class="doc__title"><span>47</span>пунктов SEO-аудита</div>
+          <div class="doc__rows"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="doc__pdf">PDF</div>
+      </div>
+    </div>
+    <div class="modal__content">
+      <button class="modal__close" type="button" aria-label="Закрыть" data-close><svg width="20" height="20"><use href="#i-close"/></svg></button>
+      <div class="timer" id="magnetBadge">🎁 Подарок читателям блога</div>
+      <h2 id="t-magnet" style="font-size:28px">Чек-лист «SEO-аудит сайта за&nbsp;1&nbsp;час»</h2>
+      <p class="modal__sub" style="font-size:16px">47&nbsp;пунктов, которые мы&nbsp;проверяем у&nbsp;каждого клиента. Пройдите сами и&nbsp;найдите, где сайт теряет трафик.</p>
+      <form data-form="magnet" novalidate>
+        <label class="field field--gray"><span class="field__label">E-mail для отправки *</span><input type="email" name="email" required></label>
+        <button class="btn btn--grad btn--block" type="submit">Получить чек-лист</button>
+      </form>
+      <p class="consent">Нажимая на&nbsp;кнопку, вы&nbsp;даете согласие на&nbsp;обработку персональных данных и&nbsp;получение рассылки согласно <a href="https://webtronics.ru/privacy-policy/">политике конфиденциальности</a></p>
+      <div class="magnet__alt" style="color:var(--muted);margin-top:16px">или <a href="#" style="color:#2aa3e0" data-track="magnet_tg"><svg width="18" height="18" style="background:#2aa3e0;border-radius:50%;padding:3px"><use href="#i-tg"/></svg>забрать в&nbsp;Telegram-боте</a></div>
+      <div class="success" style="text-align:left"><h2 style="font-size:26px">Чек-лист уже летит 🚀</h2><p>Проверьте почту. Если письма нет, загляните в&nbsp;«Промоакции» или «Спам».</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- Окно: квиз «Подберём решение» (как калькулятор в Figma) -->
+<div class="modal" id="m-quiz" role="dialog" aria-modal="true" aria-labelledby="t-quiz">
+  <div class="modal__box" style="max-width:640px">
+    <button class="modal__close" type="button" aria-label="Закрыть" data-close><svg width="20" height="20"><use href="#i-close"/></svg></button>
+    <div class="quiz" id="quiz">
+      <h2 id="t-quiz" style="font-size:26px;margin-bottom:22px">Рассчитаем стоимость продвижения за&nbsp;1&nbsp;минуту</h2>
+      <div class="quiz__top"><span id="quizStep">Вопрос 1 из&nbsp;4</span><span id="quizPct">0%</span></div>
+      <div class="quiz__bar"><i id="quizBar"></i></div>
+      <div class="quiz__step is-active" data-step="1"><h3>Кем вы&nbsp;являетесь на&nbsp;проекте?</h3><div class="opts">
+        <label class="opt"><input type="radio" name="role" value="owner">Собственник</label>
+        <label class="opt"><input type="radio" name="role" value="cmo">Руководитель отдела маркетинга</label>
+        <label class="opt"><input type="radio" name="role" value="sales">Руководитель отдела продаж</label>
+        <label class="opt"><input type="radio" name="role" value="mkt">Маркетолог</label></div></div>
+      <div class="quiz__step" data-step="2"><h3>Какой у&nbsp;вас сайт?</h3><div class="opts">
+        <label class="opt"><input type="radio" name="type" value="1">Сайт услуг или&nbsp;лендинг</label>
+        <label class="opt"><input type="radio" name="type" value="1.4">Интернет-магазин</label>
+        <label class="opt"><input type="radio" name="type" value="1.2">B2B / производство</label>
+        <label class="opt"><input type="radio" name="type" value="1">Сайта пока нет</label></div></div>
+      <div class="quiz__step" data-step="3"><h3>Где нужно продвигаться?</h3><div class="opts">
+        <label class="opt"><input type="radio" name="geo" value="1">Один город</label>
+        <label class="opt"><input type="radio" name="geo" value="1.3">Несколько регионов</label>
+        <label class="opt"><input type="radio" name="geo" value="1.6">Вся Россия</label></div></div>
+      <div class="quiz__step" data-step="4"><h3>Какой результат важнее всего?</h3><div class="opts">
+        <label class="opt"><input type="radio" name="goal" value="base">Плавный рост и&nbsp;позиции</label>
+        <label class="opt"><input type="radio" name="goal" value="optimum">Стабильный рост трафика</label>
+        <label class="opt"><input type="radio" name="goal" value="turbo">Максимально быстрый рост заявок</label></div></div>
+      <div class="quiz__step" data-step="5">
+        <div class="quiz__result"><span>Ориентировочный бюджет</span><b id="quizPrice">от 60&nbsp;000&nbsp;₽/мес</b><span id="quizPlan">Тариф Base</span></div>
+        <h3>Куда прислать подробный расчёт и&nbsp;план работ?</h3>
+        <form data-form="quiz" novalidate style="margin:0;max-width:none">
+          <label class="field field--gray field--phone"><span class="field__label">Номер телефона *</span><i class="flag"></i><input type="tel" name="phone" required inputmode="tel" value="+7 "></label>
+          <button class="btn btn--grad btn--block" type="submit">Получить расчёт</button>
+        </form>
+        <p class="consent" style="margin-top:14px">Нажимая на&nbsp;кнопку, вы&nbsp;даете согласие на&nbsp;обработку персональных данных согласно <a href="https://webtronics.ru/privacy-policy/">политике конфиденциальности</a></p>
+        <div class="success" style="text-align:center"><div class="success__ico"><svg width="32" height="32"><use href="#i-tick"/></svg></div><h3>Расчёт готовится</h3><p>Менеджер свяжется с&nbsp;вами в&nbsp;течение часа.</p></div>
+      </div>
+      <div class="quiz__nav" id="quizNav">
+        <button class="arrow-btn" type="button" id="quizBack" aria-label="Назад" style="transform:scaleX(-1)"><svg width="18" height="18"><use href="#i-arrow"/></svg></button>
+        <button class="btn btn--grad btn--sm" type="button" id="quizNext" disabled>Далее</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Окно: подписка -->
+<div class="modal" id="m-subscribe" role="dialog" aria-modal="true" aria-labelledby="t-sub">
+  <div class="modal__box" style="max-width:600px">
+    <button class="modal__close" type="button" aria-label="Закрыть" data-close><svg width="20" height="20"><use href="#i-close"/></svg></button>
+    <h2 id="t-sub">Не&nbsp;пропускайте новые статьи</h2>
+    <p class="modal__sub">Выберите удобный формат</p>
+    <div style="display:grid;gap:12px;max-width:420px;margin:28px auto 0">
+      <a class="btn btn--tg btn--block" href="#" data-track="tg_modal"><svg width="20" height="20"><use href="#i-tg"/></svg>Telegram-канал</a>
+      <button class="btn btn--outline btn--block" type="button" data-goto="#subscribe">Дайджест на&nbsp;почту</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/blog.js"></script>
+</body>
+</html>
