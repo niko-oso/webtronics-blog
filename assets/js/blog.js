@@ -32,6 +32,7 @@
     var prev;
     do { prev = str; str = str.replace(SHORT, function (m, a, b) { return a + b.replace(/\s$/, ' '); }); } while (str !== prev);
     str = str.replace(/(\d)([–-])(\d)/g, '$1$2⁠$3'); // «2–3» не разрывается
+    str = str.replace(/(^|[\s(«"])([0-9A-Za-zА-Яа-яЁё]{1,3})-(?=[0-9A-Za-zА-Яа-яЁё])/g, '$1$2-⁠'); // «ИИ-ответ», «топ-3» не рвутся на дефисе
     return str.replace(/\s([—–])\s/g, ' $1 ').replace(/(\d)\s(?=\S)/g, '$1 ');
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -46,6 +47,8 @@
   function isNew(p) { return NOW - new Date(p.date + 'T12:00:00').getTime() < 8 * DAY; }
   function byId(id) { for (var i = 0; i < B.posts.length; i++) if (B.posts[i].id === id) return B.posts[i]; }
   function catName(c) { return B.cats[c] ? B.cats[c].name : ''; }
+  // ссылка на статью: свёрстанная страница макета (page), иначе статья на webtronics.ru
+  function href(p) { return p.page || p.url; }
   function svgIcon(name, w) { return '<svg viewBox="0 0 24 24" width="' + (w || 24) + '" height="' + (w || 24) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[name] || '') + '</svg>'; }
 
   /* ---------- Обложки: единый фирменный стиль вместо стоковых фото ---------- */
@@ -87,7 +90,7 @@
       cover(p) + saveBtn(p) +
       '<div class="card__body">' +
         '<span class="card__cat">' + esc(catName(p.cat)) + '<span class="card__date">' + fmtDate(p.date) + '</span>' + (isNew(p) ? '<span class="new-dot">Новое</span>' : '') + '</span>' +
-        '<h3 class="card__title"><a href="' + p.url + '" data-read="' + p.id + '">' + t(p.title) + '</a></h3>' +
+        '<h3 class="card__title"><a href="' + href(p) + '" data-read="' + p.id + '">' + t(p.title) + '</a></h3>' +
         '<p class="card__ex">' + t(p.ex) + '</p>' +
         meta(p, true) +
       '</div></article>';
@@ -97,10 +100,10 @@
   function renderHero() {
     var f = B.posts.filter(function (p) { return p.featured; })[0] || B.posts[0];
     $('#featured').innerHTML =
-      '<a class="feature" href="' + f.url + '" data-read="' + f.id + '" data-track="hero_feature">' +
+      '<a class="feature" href="' + href(f) + '" data-read="' + f.id + '" data-track="hero_feature">' +
         '<span class="feature__badge">★ Статья месяца</span>' + cover(f) +
         '<div class="feature__body"><div class="feature__title">' + t(f.title) + '</div>' +
-        '<div class="feature__meta"><span>' + esc(catName(f.cat)) + '</span><span><svg width="15" height="15"><use href="#i-clock"/></svg>' + f.read + ' мин чтения</span><span>Обновлено ' + fmtDate(f.date) + '</span></div></div>' +
+        '<div class="feature__meta"><span>' + esc(catName(f.cat)) + '</span><span><svg width="15" height="15"><use href="#i-clock"/></svg>' + f.read + ' мин чтения</span><span>Обновлено ' + fmtDate(f.updated || f.date) + '</span></div></div>' +
       '</a>';
     var s = B.stats;
     $('#heroStats').innerHTML =
@@ -118,7 +121,7 @@
     $('#topMain').innerHTML =
       '<article class="big-card card" data-reveal>' + cover(big) + saveBtn(big) +
         '<div class="card__body"><span class="card__cat">' + esc(catName(big.cat)) + '<span class="card__date">' + fmtDate(big.date) + '</span>' + (isNew(big) ? '<span class="new-dot">Новое</span>' : '') + '</span>' +
-        '<h3 class="card__title"><a href="' + big.url + '" data-read="' + big.id + '">' + t(big.title) + '</a></h3>' +
+        '<h3 class="card__title"><a href="' + href(big) + '" data-read="' + big.id + '">' + t(big.title) + '</a></h3>' +
         '<p class="card__ex">' + t(big.ex) + '</p>' + meta(big, true) + '</div></article>' +
       '<div class="duo">' + duo.map(function (p) { return card(p).replace('<article class="card ', '<article data-reveal class="card '); }).join('') + '</div>';
     renderRank('month');
@@ -134,7 +137,7 @@
       src = fresh.concat(src.filter(function (p) { return fresh.indexOf(p) < 0; }).sort(byViews));
     } else src.sort(byViews);
     $('#rank').innerHTML = src.slice(0, 7).map(function (p) {
-      return '<li><a href="' + p.url + '" data-read="' + p.id + '"><b>' + t(p.title) + '</b><small><span>' + esc(catName(p.cat)) + '</span><span>' + fmtViews(p.views) + ' просмотров</span></small></a></li>';
+      return '<li><a href="' + href(p) + '" data-read="' + p.id + '"><b>' + t(p.title) + '</b><small><span>' + esc(catName(p.cat)) + '</span><span>' + fmtViews(p.views) + ' просмотров</span></small></a></li>';
     }).join('');
   }
 
@@ -153,7 +156,7 @@
         '<ol>' + r.ids.map(function (id) { var p = byId(id); return '<li' + (read.indexOf(id) > -1 ? ' style="text-decoration:line-through;opacity:.6"' : '') + '><span>' + t(shortTitle(p.title)) + '</span></li>'; }).join('') + '</ol>' +
         '<div class="route__bar" title="Прочитано ' + done + ' из ' + r.ids.length + '"><i style="--p:' + pct + '%"></i></div>' +
         '<div class="route__foot"><span>' + r.ids.length + ' статьи · ' + r.time + ' мин</span>' +
-        '<a class="link-more" href="' + byId(next).url + '" data-read="' + next + '" data-track="route_' + (i + 1) + '"><span>' + (done ? 'Продолжить' : 'Начать') + '</span><svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>' +
+        '<a class="link-more" href="' + href(byId(next)) + '" data-read="' + next + '" data-track="route_' + (i + 1) + '"><span>' + (done ? 'Продолжить' : 'Начать') + '</span><svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>' +
       '</article>';
     }).join('');
   }
@@ -245,7 +248,7 @@
       var q = input.value.trim().toLowerCase();
       if (q.length < 2) { drop.classList.remove('is-open'); return; }
       var res = B.posts.filter(function (p) { return (p.title + ' ' + p.ex).toLowerCase().indexOf(q) > -1; }).slice(0, 5);
-      drop.innerHTML = res.length ? res.map(function (p) { return '<a href="' + p.url + '" data-read="' + p.id + '"><span>' + t(p.title) + '</span><small>' + esc(catName(p.cat)) + '</small></a>'; }).join('')
+      drop.innerHTML = res.length ? res.map(function (p) { return '<a href="' + href(p) + '" data-read="' + p.id + '"><span>' + t(p.title) + '</span><small>' + esc(catName(p.cat)) + '</small></a>'; }).join('')
         : '<div class="search__empty">' + t('Ничего не нашли. Задайте вопрос эксперту — разберём в статье.') + '</div>';
       drop.classList.add('is-open');
     }
@@ -439,7 +442,7 @@
     $('[data-cookie-ok]').addEventListener('click', function () { store.set('cookie_ok', true); cookie.classList.remove('is-visible'); });
 
     // Кнопка «подарок» появляется после хиро
-    var fab = $('#giftFab'), hero = $('.hero');
+    var fab = $('#giftFab'), hero = $('.hero') || $('.ahero');
     // Выезжающая консультация: после 55% страницы или 60 секунд чтения
     var slide = $('#slidein');
     function showSlide(src) {
@@ -489,9 +492,9 @@
       if ((el = e.target.closest('[data-open]'))) { e.preventDefault(); if (el.dataset.open === 'magnet') $('#magnetBadge').textContent = '🎁 Подарок читателям блога'; openModal(el.dataset.open, el.dataset.track || 'click'); $('#slidein').classList.remove('is-visible'); return; }
       if (e.target.closest('[data-close]') || e.target.classList.contains('modal')) { closeModals(); return; }
       if ((el = e.target.closest('[data-save]'))) { e.preventDefault(); toggleSave(+el.dataset.save, el); return; }
-      if ((el = e.target.closest('.chip'))) { setCat(el.dataset.cat, window.pageYOffset < $('#feed').offsetTop - 200 ? true : true); return; }
+      if ((el = e.target.closest('.chip')) && $('#feed')) { setCat(el.dataset.cat, window.pageYOffset < $('#feed').offsetTop - 200 ? true : true); return; }
       if ((el = e.target.closest('[data-pop]'))) { $$('[data-pop]').forEach(function (b) { b.classList.toggle('is-active', b === el); }); renderRank(el.dataset.pop); return; }
-      if ((el = e.target.closest('[data-author]'))) {
+      if ((el = e.target.closest('[data-author]')) && $('#grid')) {
         var k = el.dataset.author; state.q = ''; state.cat = 'all';
         var list = B.posts.filter(function (p) { return p.author === k; });
         $('#grid').innerHTML = list.map(function (p) { return card(p, 'is-enter'); }).join('');
@@ -508,8 +511,8 @@
       if (e.target.closest('[data-close-menu]') || (e.target.closest('#mnav a'))) { $('#mnav').classList.remove('is-open'); $('#mnav').setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModals(); $('#mnav').classList.remove('is-open'); document.body.style.overflow = ''; } });
-    $('#loadMore').addEventListener('click', function () { renderFeed(true); track('feed_more'); });
-    $('#sort').addEventListener('change', function () { state.sort = this.value; renderFeed(false); });
+    if ($('#loadMore')) $('#loadMore').addEventListener('click', function () { renderFeed(true); track('feed_more'); });
+    if ($('#sort')) $('#sort').addEventListener('change', function () { state.sort = this.value; renderFeed(false); });
     $$('.select select').forEach(dropdown);
     navMenus();
   }
@@ -576,19 +579,25 @@
     var n; while ((n = w.nextNode())) { var v = nb(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
   }
 
-  /* ---------- Старт ---------- */
+  /* ---------- Старт ----------
+     Скрипт общий для главной и страницы статьи: блоки главной рисуются, только если они есть на странице */
   if (/static/.test(location.hash)) document.documentElement.classList.add('is-static');
-  renderHero();
-  renderTop();
-  renderRoutes();
-  renderChips();
-  renderFeed(false);
-  renderQA();
-  renderExperts();
-  $('#tags').innerHTML = B.seoTags.map(function (x) { return '<a href="#">' + esc(x) + '</a>'; }).join('');
-  $('#year').textContent = new Date().getFullYear();
-  initSearch();
-  initQuiz();
+  var isHome = !!$('#featured');
+  if (isHome) {
+    renderHero();
+    renderTop();
+    renderRoutes();
+    renderChips();
+    renderFeed(false);
+    renderQA();
+    renderExperts();
+    $('#tags').innerHTML = B.seoTags.map(function (x) { return '<a href="#">' + esc(x) + '</a>'; }).join('');
+    initSearch();
+  }
+  if ($('#year')) $('#year').textContent = new Date().getFullYear();
+  if ($('#quiz')) initQuiz();
+  // общие функции для страницы статьи (article.js)
+  window.WT = { $: $, $$: $$, t: t, nb: nb, esc: esc, card: card, cover: cover, avatar: avatar, fmtDate: fmtDate, fmtViews: fmtViews, plural: plural, byId: byId, catName: catName, href: href, track: track, toast: toast, openModal: openModal, store: store, typograph: typographDom, reveal: function () { revealAll(); } };
   bindForms(document);
   initClicks();
   initMarketing();
