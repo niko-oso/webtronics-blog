@@ -1,8 +1,10 @@
 /* ==========================================================================
    Данные блога. На бою приходят из CMS (WordPress REST API / шаблон).
-   real: true  — реальные статьи с webtronics.ru/blog (заголовок, рубрика, ссылка).
-   real: false — ДЕМО-статьи для макета, заменить на настоящие.
-   Даты, просмотры, время чтения, авторы и цифры в BLOG.stats — примеры для макета.
+   Статьи — настоящие с webtronics.ru/blog: заголовок, рубрика, ссылка, дата.
+   Авторы проставлены для макета из команды Webtronics (на сайте у статей другие авторы).
+   Анонсы (ex) написаны для макета по началу статьи.
+   Время чтения и просмотры известны только у части статей (2–4 полностью), остальное — примеры.
+   Цифры в BLOG.stats — примеры для макета.
    ========================================================================== */
 
 window.BLOG = {
@@ -16,77 +18,71 @@ window.BLOG = {
     answer:    { name: 'Ответы читателям' }
   },
 
+  // blog: true — автор статей, попадает в блок «Авторы блога».
   authors: {
-    chernousov: { name: 'Андрей Черноусов', role: 'Генеральный директор', photo: 'assets/img/team/chernousov.png' },
-    popov:      { name: 'Сергей Попов', role: 'Коммерческий директор', photo: 'assets/img/team/popov.png' },
-    grigoryan:  { name: 'Альбина Григорян', role: 'Менеджер проектов', photo: 'assets/img/team/albina.png' },
-    seo:        { name: 'Отдел SEO', role: 'SEO-специалисты Webtronics', photo: '' }
+    chernousov: { name: 'Андрей Черноусов', role: 'Генеральный директор', photo: 'assets/img/team/chernousov.png', blog: true },
+    popov:      { name: 'Сергей Попов', role: 'Коммерческий директор', photo: 'assets/img/team/popov.png', blog: true },
+    grigoryan:  { name: 'Альбина Григорян', role: 'Менеджер проектов', photo: 'assets/img/team/albina.png', blog: true },
+    seo:        { name: 'Отдел SEO', role: 'SEO-специалисты Webtronics', photo: '', blog: true }
   },
 
-  // cover: key — крупный акцент на обложке, sub — подпись, icon — пиктограмма
+  // img — фото-обложка (assets/img/...). Без img показывается временный градиент.
   posts: [
-    { id: 1, real: true, cat: 'seo', title: 'SEO-стратегия: полное руководство по разработке с примерами и шаблоном на 2026 год',
-      ex: 'Пошагово собираем стратегию продвижения: аудит, семантика, контент, ссылки и работа с ИИ-ответами поисковиков. В конце — шаблон, который можно забрать себе.',
-      url: 'https://webtronics.ru/blog/seo-strategiya-2026/', date: '2026-11-24', read: 24, views: 2600, author: 'chernousov',
-      cover: { key: '2026', sub: 'SEO-стратегия + шаблон', icon: 'target' }, featured: true },
-    { id: 2, real: true, cat: 'marketing', title: 'Путь, по которому покупают: как построить воронку, которая действительно работает',
-      ex: 'Разбираем путь клиента от первого касания до повторной покупки и показываем, где бизнес теряет заявки на каждом этапе.',
-      url: 'https://webtronics.ru/blog/put-po-kotoromu-pokupayut-kak-postroit-voronku-kotoraya-dejstvitelno-rabotaet/', date: '2026-11-18', read: 14, views: 2700, author: 'popov',
-      cover: { key: 'Воронка', sub: 'от клика до сделки', icon: 'funnel' } },
-    { id: 3, real: true, cat: 'seo', title: 'Как оптимизировать SEO веб-ресурса для роста в поисковых системах',
-      ex: 'Базовый набор работ, без которого продвижение не взлетит: техническая часть, структура, мета-теги и коммерческие факторы.',
-      url: 'https://webtronics.ru/blog/kak-optimizirovat-seo-veb-resursa-dlya-rosta-v-poiskovykh-sistemakh/', date: '2026-10-30', read: 12, views: 13400, author: 'seo',
-      cover: { key: 'ТОП-10', sub: 'базовая оптимизация', icon: 'chart' } },
-    { id: 4, real: true, cat: 'seo', title: 'Способы снижения размера изображений без потери качества для SEO-продвижения сайта',
-      ex: 'Форматы WebP и AVIF, сжатие, ленивая загрузка и адаптивные картинки: как ускорить сайт и не испортить качество.',
-      url: 'https://webtronics.ru/blog/optimizacziya-izobrazhenij-dlya-uluchsheniya-seo-sajta/', date: '2026-10-21', read: 9, views: 11600, author: 'seo',
-      cover: { key: '−70%', sub: 'веса картинок', icon: 'image' } },
-    { id: 5, real: true, cat: 'it', title: 'Выбор и регистрация домена для веб-ресурса',
-      ex: 'Как выбрать имя, зону и регистратора, на что смотреть в истории домена и как не потерять его через год.',
-      url: 'https://webtronics.ru/blog/polnoe-rukovodstvo-po-vyboru-domena-dlya-veb-resursa/', date: '2026-10-14', read: 8, views: 9700, author: 'seo',
-      cover: { key: '.ru', sub: 'выбор домена', icon: 'globe' } },
-    { id: 6, real: true, cat: 'seo', title: 'Сколько стоит SEO-продвижение сайта в 2026 году: цены и тарифы',
-      ex: 'Из чего складывается бюджет, почему разброс цен на рынке в 10 раз и как понять, что вам предлагают адекватный тариф.',
-      url: 'https://webtronics.ru/blog/skolko-stoit-seo-prodvizhenie-sajta-v-2026-godu-czeny-i-tarify/', date: '2026-11-28', read: 11, views: 3800, author: 'popov',
-      cover: { key: '₽', sub: 'цены на SEO в 2026', icon: 'ruble' } },
-
-    // ---- ДЕМО ----
-    { id: 7, real: false, cat: 'seo', title: 'Нейровыдача Яндекса и Google: как попасть в ответы ИИ',
-      ex: 'Что меняется в поиске с ИИ-ответами и какие страницы чаще становятся источниками для нейровыдачи.',
-      url: '#', date: '2026-12-02', read: 10, views: 1400, author: 'chernousov', cover: { key: 'AI', sub: 'нейровыдача', icon: 'ai' } },
-    { id: 8, real: false, cat: 'business', title: 'Как выбрать SEO-подрядчика: 12 вопросов, которые стоит задать до договора',
-      ex: 'Чек-лист для собственника: гарантии, отчётность, KPI в договоре и тревожные сигналы на первой встрече.',
-      url: '#', date: '2026-11-26', read: 7, views: 5200, author: 'popov', cover: { key: '12', sub: 'вопросов подрядчику', icon: 'shield' } },
-    { id: 9, real: false, cat: 'marketing', title: 'Контекстная реклама или SEO: что выбрать бизнесу в 2026 году',
-      ex: 'Сравниваем каналы по скорости, стоимости заявки и долгосрочному эффекту. Спойлер: лучше всего работают вместе.',
-      url: '#', date: '2026-11-20', read: 9, views: 6100, author: 'popov', cover: { key: 'SEO+PPC', sub: 'выгода до 35%', icon: 'target' } },
-    { id: 10, real: false, cat: 'answer', title: 'Почему сайт потерял трафик после редизайна: разбор 5 частых ошибок',
-      ex: 'Ответ на вопрос читателя: редиректы, сменившиеся URL, потерянные тексты и что делать в первую неделю.',
-      url: '#', date: '2026-11-15', read: 6, views: 4300, author: 'grigoryan', cover: { key: '−40%', sub: 'трафика после редизайна', icon: 'question' } },
-    { id: 11, real: false, cat: 'it', title: 'Сколько стоит интернет-магазин на 1С-Битрикс: из чего складывается цена',
-      ex: 'Лицензия, дизайн, интеграции с 1С и CRM, поддержка: разбираем смету по статьям.',
-      url: '#', date: '2026-11-10', read: 10, views: 3100, author: 'grigoryan', cover: { key: '1С', sub: 'магазин на Битрикс', icon: 'cart' } },
-    { id: 12, real: false, cat: 'business', title: 'Юнит-экономика для владельца: считаем стоимость заявки из SEO',
-      ex: 'Простая таблица, которая покажет, окупается ли продвижение, и сравнит SEO с другими каналами.',
-      url: '#', date: '2026-11-05', read: 8, views: 2900, author: 'chernousov', cover: { key: 'CPL', sub: 'цена заявки', icon: 'ruble' } },
-    { id: 13, real: false, cat: 'it', title: 'Core Web Vitals простыми словами: что проверить за 15 минут',
-      ex: 'LCP, INP и CLS без терминов: какие показатели влияют на позиции и где их посмотреть бесплатно.',
-      url: '#', date: '2026-10-28', read: 6, views: 3600, author: 'seo', cover: { key: '15 мин', sub: 'проверка скорости', icon: 'speed' } },
-    { id: 14, real: false, cat: 'seo', title: 'Коммерческие факторы ранжирования: чек-лист для интернет-магазина',
-      ex: 'Цены, доставка, контакты, отзывы и ассортимент: 30 пунктов, которые поисковик проверяет у магазинов.',
-      url: '#', date: '2026-10-24', read: 11, views: 7800, author: 'seo', cover: { key: '30', sub: 'коммерческих факторов', icon: 'cart' } },
-    { id: 15, real: false, cat: 'answer', title: 'Как вернуть позиции после фильтра поисковика: ответ на вопрос читателя',
-      ex: 'Как понять, что сайт под санкциями, какие бывают фильтры и сколько обычно занимает восстановление.',
-      url: '#', date: '2026-10-17', read: 7, views: 5400, author: 'chernousov', cover: { key: 'Фильтр', sub: 'как выйти', icon: 'shield' } },
-    { id: 16, real: false, cat: 'marketing', title: 'Карты, Авито и SERM: три канала, о которых забывают',
-      ex: 'Где ещё ищут ваш бизнес и как получать заявки из карт и отзовиков без большого бюджета.',
-      url: '#', date: '2026-10-09', read: 8, views: 2400, author: 'grigoryan', cover: { key: '3', sub: 'недооценённых канала', icon: 'map' } }
+    { id: 1, cat: 'seo', title: 'SEO-стратегия: полное руководство по разработке с примерами и шаблоном на 2026 год',
+      ex: 'Пошагово собираем стратегию продвижения с учётом ИИ-ответов поисковиков и последних обновлений алгоритмов. В конце — шаблон, который можно забрать себе.',
+      url: 'https://webtronics.ru/blog/seo-strategiya-2026/', date: '2025-12-29', read: 24, views: 2700, author: 'chernousov', img: 'assets/img/covers/01-seo-strategy.jpg',
+      featured: true },
+    { id: 2, cat: 'seo', title: 'Как проверить SEO-подрядчика: отчет, Метрика и смена исполнителя',
+      ex: '«Наш текущий подрядчик надоел». Разбираем, как по отчёту и Метрике понять, работает ли продвижение, и как сменить исполнителя без потерь.',
+      url: 'https://webtronics.ru/blog/kak-proverit-seo-podryadchika-otchet-metrika-i-smena-ispolnitelya/', date: '2026-12-04', read: 13, views: 61, author: 'chernousov', img: 'assets/img/covers/02-seo-contractor.jpg' },
+    { id: 3, cat: 'seo', title: 'Как выбрать SEO-агентство: вопросы, КП, договор и рейтинги',
+      ex: 'Какие вопросы задать на первой встрече, как сравнить коммерческие предложения и что обязательно должно быть в договоре.',
+      url: 'https://webtronics.ru/blog/kak-vybrat-seo-agentstvo-voprosy-kp-dogovor-i-rejtingi/', date: '2026-12-04', read: 14, views: 88, author: 'popov', img: 'assets/img/covers/03-choosing-agency.jpg' },
+    { id: 4, cat: 'seo', title: 'Сколько стоит SEO-продвижение сайта в 2026 году: цены и тарифы',
+      ex: 'У вас на руках три коммерческих предложения с разницей в цене в несколько раз. Объясняем, из чего складывается бюджет и какой тариф адекватный.',
+      url: 'https://webtronics.ru/blog/skolko-stoit-seo-prodvizhenie-sajta-v-2026-godu-czeny-i-tarify/', date: '2026-12-03', read: 17, views: 117, author: 'popov', img: 'assets/img/covers/04-seo-pricing.jpg' },
+    { id: 5, cat: 'marketing', title: 'Путь, по которому покупают: как построить воронку, которая действительно работает',
+      ex: 'Что происходит с клиентом до момента оплаты и где бизнес теряет заявки на каждом этапе воронки.',
+      url: 'https://webtronics.ru/blog/put-po-kotoromu-pokupayut-kak-postroit-voronku-kotoraya-dejstvitelno-rabotaet/', date: '2025-10-13', read: 14, views: 2700, author: 'popov', img: 'assets/img/covers/05-sales-funnel.jpg' },
+    { id: 6, cat: 'seo', title: 'Как оптимизировать SEO веб-ресурса для роста в поисковых системах',
+      ex: 'Что такое SEO и зачем оно сайту: техническая часть, структура, контент и коммерческие факторы, без которых продвижение не взлетит.',
+      url: 'https://webtronics.ru/blog/kak-optimizirovat-seo-veb-resursa-dlya-rosta-v-poiskovykh-sistemakh/', date: '2025-08-18', read: 12, views: 13400, author: 'seo', img: 'assets/img/covers/06-seo-optimization.jpg' },
+    { id: 7, cat: 'seo', title: 'Способы снижения размера изображений без потери качества для SEO-продвижения сайта',
+      ex: 'Форматы, сжатие и ленивая загрузка: как облегчить картинки, ускорить сайт и не испортить качество.',
+      url: 'https://webtronics.ru/blog/optimizacziya-izobrazhenij-dlya-uluchsheniya-seo-sajta/', date: '2025-08-11', read: 9, views: 11600, author: 'seo', img: 'assets/img/covers/07-image-optimization.jpg' },
+    { id: 8, cat: 'it', title: 'Выбор и регистрация домена для веб-ресурса',
+      ex: 'Доменное имя — цифровая визитка бизнеса. Как выбрать имя и зону, где зарегистрировать и как не потерять домен.',
+      url: 'https://webtronics.ru/blog/polnoe-rukovodstvo-po-vyboru-domena-dlya-veb-resursa/', date: '2025-08-04', read: 8, views: 9700, author: 'grigoryan', img: 'assets/img/covers/08-domain.jpg' },
+    { id: 9, cat: 'seo', title: 'Что такое мета-теги title и description и как их правильно заполнить',
+      ex: 'Почему по одним ссылкам из поиска хочется кликнуть, а по другим нет. Разбираем, как писать title и description.',
+      url: 'https://webtronics.ru/blog/chto-takoe-meta-tegi-title-i-description-i-kak-ih-pravilno-zapolnit/', date: '2025-06-30', read: 8, views: 6400, author: 'seo', img: 'assets/img/covers/09-meta-tags.jpg' },
+    { id: 10, cat: 'seo', title: 'Как правильно подобрать ключевые слова для сайта',
+      ex: 'Сайт без ключевых слов — магазин без вывески в огромном торговом центре. Как собрать запросы, по которым вас найдут.',
+      url: 'https://webtronics.ru/blog/kak-pravilno-podobrat-klyuchevye-slova-dlya-sajta/', date: '2025-06-27', read: 10, views: 7200, author: 'seo', img: 'assets/img/covers/10-keywords.jpg' },
+    { id: 11, cat: 'business', title: 'Корпоративный тайм-менеджмент',
+      ex: 'Время — невосполнимый ресурс. Как выстроить работу команды, чтобы задачи не терялись, а сотрудники не выгорали.',
+      url: 'https://webtronics.ru/blog/korporativnyj-tajm-menedzhment/', date: '2024-11-25', read: 7, views: 3100, author: 'grigoryan', img: 'assets/img/covers/11-time-management.jpg' },
+    { id: 12, cat: 'it', title: 'Сможет ли искусственный интеллект полностью заменить человека',
+      ex: 'Где ИИ уже работает лучше людей, где пока проигрывает и какие профессии изменятся в ближайшие годы.',
+      url: 'https://webtronics.ru/blog/smozhet-li-iskusstvennyj-intellekt-polnostyu-zamenit-cheloveka/', date: '2024-11-18', read: 8, views: 4200, author: 'chernousov', img: 'assets/img/covers/12-ai-and-people.jpg' },
+    { id: 13, cat: 'marketing', title: 'Email-маркетинг: что такое, виды, как использовать',
+      ex: 'Как компании поддерживают связь с аудиторией через рассылки, какие бывают письма и с чего начать.',
+      url: 'https://webtronics.ru/blog/emailmarketing-chto-takoe-vidy-kak-ispolzovat/', date: '2024-11-11', read: 9, views: 5600, author: 'popov', img: 'assets/img/covers/13-email-marketing.svg' },
+    { id: 14, cat: 'business', title: 'Почему KPI не всегда работает в России',
+      ex: 'Системой KPI пользуются компании по всему миру, но у нас она часто буксует. Разбираем причины и как это исправить.',
+      url: 'https://webtronics.ru/blog/pochemu-kpi-ne-vsegda-rabotaet-v-rossii/', date: '2024-11-07', read: 7, views: 3800, author: 'chernousov', img: 'assets/img/covers/14-kpi.svg' },
+    { id: 15, cat: 'answer', title: 'Как закрыть страницы сайта от индексации',
+      ex: 'Как сделать так, чтобы служебные страницы не попадали в выдачу: robots.txt, мета-тег noindex и другие способы.',
+      url: 'https://webtronics.ru/blog/kak-zakryt-straniczy-sajta-ot-indeksaczii/', date: '2024-04-18', read: 6, views: 8900, author: 'seo', img: 'assets/img/covers/15-noindex.svg' },
+    { id: 16, cat: 'answer', title: 'Что такое SERM и как работает управление репутацией компании в интернете',
+      ex: 'Какую роль в продвижении играет репутация в поиске и как работать с отзывами о компании.',
+      url: 'https://webtronics.ru/blog/chto-takoe-serm-i-kak-rabotaet-upravlenie-reputaciej-kompanii-v-internete/', date: '2024-01-23', read: 7, views: 5300, author: 'grigoryan', img: 'assets/img/covers/16-reputation.svg' }
   ],
 
   routes: [
-    { who: 'Я собственник бизнеса', title: 'Как не слить бюджет на продвижение', icon: 'shield', ids: [6, 8, 12, 9], time: 35 },
-    { who: 'Я маркетолог', title: 'SEO-стратегия на год: от аудита до отчёта', icon: 'target', ids: [1, 3, 14, 7], time: 57 },
-    { who: 'Запускаю новый сайт', title: 'Сайт, который сразу готов к продвижению', icon: 'globe', ids: [5, 11, 4, 13], time: 33 }
+    { who: 'Я собственник бизнеса', title: 'Как не слить бюджет на продвижение', icon: 'shield', ids: [4, 3, 2, 5], time: 58 },
+    { who: 'Я маркетолог', title: 'SEO-стратегия на год: от аудита до отчёта', icon: 'target', ids: [1, 10, 9, 6], time: 54 },
+    { who: 'Запускаю новый сайт', title: 'Сайт, который сразу готов к продвижению', icon: 'globe', ids: [8, 7, 15, 16], time: 30 }
   ],
 
   qa: [
@@ -98,7 +94,7 @@ window.BLOG = {
     { who: 'Наталья, салон красоты', q: 'Нужен ли сайт, если клиенты приходят из соцсетей?', a: 'Нужен как опора: соцсети меняют правила показа, а сайт и карточки в Яндекс Картах приводят тех, кто ищет услугу прямо сейчас. Для салона хватит лендинга с ценами, онлайн-записью и отзывами.', author: 'grigoryan', url: '#' },
   ],
 
-  searchHints: ['стоимость SEO', 'воронка продаж', 'нейровыдача', 'аудит сайта'],
+  searchHints: ['стоимость SEO', 'SEO-агентство', 'мета-теги', 'воронка продаж'],
 
   seoTags: ['продвижение сайта', 'SEO-аудит', 'контекстная реклама', 'интернет-маркетинг', 'стоимость продвижения', 'семантическое ядро', 'коммерческие факторы', 'Яндекс', 'Google', 'скорость сайта', 'воронка продаж', 'разработка сайта']
 };

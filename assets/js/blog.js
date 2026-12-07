@@ -26,7 +26,7 @@
   }
 
   /* ---------- Типограф: предлоги и союзы не висят в конце строки ---------- */
-  var SHORT = /(^|[\s(«"„—–-])((?:в|во|с|со|к|ко|у|о|об|обо|на|по|за|из|от|до|для|без|под|при|про|над|и|а|но|не|ни|или|да|что|как|же|ли|бы|из-за|это|мы|вы|я|он|ее|её|их|его|всё|все)\s)/gi;
+  var SHORT = /(^|[\s(«"„—–-])((?:в|во|с|со|к|ко|у|о|об|обо|на|по|за|из|от|до|для|без|под|при|про|над|и|а|но|не|ни|или|да|что|как|же|ли|бы|из-за|это|мы|вы|я|он|ее|её|их|его|всё|все)[^\S ])/gi; // после слова — только обычный пробел, иначе цепочка «как по» не склеивается
   function nb(str) {
     if (!str) return str;
     var prev;
@@ -40,7 +40,7 @@
 
   /* ---------- Форматирование ---------- */
   var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-  function fmtDate(iso) { var d = new Date(iso + 'T12:00:00'); return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+  function fmtDate(iso) { var d = new Date(iso + 'T12:00:00'); return d.getDate() + ' ' + MONTHS[d.getMonth()] + (d.getFullYear() !== new Date(NOW).getFullYear() ? ' ' + d.getFullYear() : ''); } // год — только если не текущий
   function fmtViews(n) { return n >= 1000 ? (Math.round(n / 100) / 10).toString().replace('.', ',') + ' тыс.' : String(n); }
   function plural(n, f) { var a = n % 100, b = n % 10; return f[(a > 4 && a < 20) ? 2 : b === 1 ? 0 : (b > 1 && b < 5) ? 1 : 2]; }
   function isNew(p) { return NOW - new Date(p.date + 'T12:00:00').getTime() < 8 * DAY; }
@@ -54,7 +54,8 @@
     var h = 0, s = String(p.id);
     for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
     var pos = '--x1:' + (5 + h % 30) + '%;--y1:' + (60 + (h >> 3) % 35) + '%;--x2:' + (65 + (h >> 6) % 30) + '%;--y2:' + (5 + (h >> 9) % 35) + '%;--x3:' + (30 + (h >> 12) % 40) + '%';
-    return '<span class="cover" data-cat="' + p.cat + '" style="' + pos + '" aria-hidden="true">' +
+    return '<span class="cover' + (p.img ? ' cover--img' : '') + '" data-cat="' + p.cat + '" style="' + pos + '" aria-hidden="true">' +
+      (p.img ? '<img class="cover__img" src="' + p.img + '" alt="" loading="' + (p.featured ? 'eager' : 'lazy') + '" decoding="async">' : '') +
       '<span class="cover__tag">' + esc(catName(p.cat)) + '</span>' +
     '</span>';
   }
@@ -69,7 +70,12 @@
   }
   function avatar(a, s) {
     return a.photo ? '<img src="' + a.photo + '" alt="" width="' + s + '" height="' + s + '" loading="lazy">'
-      : '<img alt="" width="' + s + '" height="' + s + '" src="data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><linearGradient id="g"><stop offset="0" stop-color="#9b22f2"/><stop offset="1" stop-color="#e112e4"/></linearGradient></defs><rect width="40" height="40" fill="url(#g)"/><text x="20" y="25" font-family="Arial" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">SEO</text></svg>') + '">';
+      : '<img alt="" width="' + s + '" height="' + s + '" src="data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><linearGradient id="g"><stop offset="0" stop-color="#9b22f2"/><stop offset="1" stop-color="#e112e4"/></linearGradient></defs><rect width="40" height="40" fill="url(#g)"/><text x="20" y="25" font-family="Arial" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">' + initials(a.name) + '</text></svg>') + '">';
+  }
+  function initials(n) {
+    if (/^Отдел/.test(n)) return 'SEO';
+    var w = String(n).replace(/^Компания\s+/, '').split(/\s+/);
+    return (w[0].charAt(0) + (w[1] ? w[1].charAt(0) : '')).toUpperCase();
   }
   function saveBtn(p) {
     var on = saved().indexOf(p.id) > -1;
@@ -119,9 +125,15 @@
   }
   function renderRank(mode) {
     var src = B.posts.slice();
-    if (mode === 'month') src = src.filter(function (p) { return NOW - new Date(p.date).getTime() < 45 * DAY; });
-    src.sort(function (a, b) { return b.views - a.views; });
-    $('#rank').innerHTML = src.slice(0, 5).map(function (p) {
+    // «за месяц» считаем от самой свежей статьи, чтобы демо-список не пустел со временем
+    var last = Math.max.apply(null, src.map(function (p) { return new Date(p.date).getTime(); }));
+    var byViews = function (a, b) { return b.views - a.views; };
+    if (mode === 'month') {
+      var fresh = src.filter(function (p) { return last - new Date(p.date).getTime() < 45 * DAY; }).sort(byViews);
+      // свежих меньше семи — добираем самыми читаемыми за всё время, чтобы блок не пустел
+      src = fresh.concat(src.filter(function (p) { return fresh.indexOf(p) < 0; }).sort(byViews));
+    } else src.sort(byViews);
+    $('#rank').innerHTML = src.slice(0, 7).map(function (p) {
       return '<li><a href="' + p.url + '" data-read="' + p.id + '"><b>' + t(p.title) + '</b><small><span>' + esc(catName(p.cat)) + '</span><span>' + fmtViews(p.views) + ' просмотров</span></small></a></li>';
     }).join('');
   }
@@ -274,12 +286,12 @@
 
   /* ---------- Эксперты ---------- */
   function renderExperts() {
-    $('#expertsList').innerHTML = Object.keys(B.authors).map(function (k) {
+    $('#expertsList').innerHTML = Object.keys(B.authors).filter(function (k) { return B.authors[k].blog; }).map(function (k) {
       var a = B.authors[k];
       var posts = B.posts.filter(function (p) { return p.author === k; });
       var views = posts.reduce(function (s, p) { return s + p.views; }, 0);
       return '<div class="person" data-reveal>' +
-        '<div class="person__ph">' + (a.photo ? '<img src="' + a.photo + '" alt="' + esc(a.name) + '" loading="lazy">' : '<span class="ini">SEO</span>') + '</div>' +
+        '<div class="person__ph">' + (a.photo ? '<img src="' + a.photo + '" alt="' + esc(a.name) + '" loading="lazy">' : '<span class="ini">' + initials(a.name) + '</span>') + '</div>' +
         '<b>' + esc(a.name) + '</b><span>' + t(a.role) + '</span>' +
         '<div class="person__stats"><div><b>' + posts.length + '</b>' + plural(posts.length, ['статья', 'статьи', 'статей']) + '</div><div><b>' + fmtViews(views).replace(' тыс.', 'K') + '</b>просмотров</div></div>' +
         '<button class="btn btn--grad btn--sm btn--block" type="button" data-author="' + k + '">Статьи автора</button>' +
@@ -499,6 +511,27 @@
     $('#loadMore').addEventListener('click', function () { renderFeed(true); track('feed_more'); });
     $('#sort').addEventListener('change', function () { state.sort = this.value; renderFeed(false); });
     $$('.select select').forEach(dropdown);
+    navMenus();
+  }
+
+  /* ---------- Выпадающие меню шапки: наведение (CSS) + клик/клавиатура ---------- */
+  function navMenus() {
+    var items = $$('.nav__dd');
+    function set(dd, open) {
+      dd.classList.toggle('is-open', open); dd.classList.toggle('is-closed', !open);
+      $('button', dd).setAttribute('aria-expanded', open);
+    }
+    items.forEach(function (dd) {
+      $('button', dd).addEventListener('click', function () {
+        var open = !dd.classList.contains('is-open');
+        items.forEach(function (o) { if (o !== dd) set(o, false); });
+        set(dd, open);
+      });
+      dd.addEventListener('mouseleave', function () { dd.classList.remove('is-open', 'is-closed'); $('button', dd).setAttribute('aria-expanded', 'false'); });
+      dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) dd.classList.remove('is-open', 'is-closed'); });
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.nav__dd')) items.forEach(function (o) { o.classList.remove('is-open'); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') items.forEach(function (o) { set(o, false); }); });
   }
 
   /* ---------- Выпадающий список в стиле сайта поверх нативного select ---------- */

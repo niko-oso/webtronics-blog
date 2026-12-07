@@ -60,9 +60,43 @@
     </a>
     <nav class="nav" aria-label="Основное меню">
       <a href="https://webtronics.ru/about">О&nbsp;нас</a>
-      <button type="button">Услуги <i class="caret"></i></button>
+      <div class="nav__dd nav__dd--wide">
+        <button type="button" aria-expanded="false" aria-controls="megaServices">Услуги <i class="caret"></i></button>
+        <div class="mega" id="megaServices">
+          <div class="mega__box mega__grid">
+            <div class="mega__col">
+              <b class="mega__h">Разработка сайтов</b>
+              <ul><li><a href="#">Под&nbsp;ключ</a></li><li><a href="#">На&nbsp;Тильде</a></li><li><a href="#">На&nbsp;WordPress</a></li><li><a href="#">На&nbsp;OpenCart</a></li><li><a href="#">На&nbsp;1С-Битрикс</a></li><li><a href="#">На&nbsp;InSales</a></li></ul>
+            </div>
+            <div class="mega__col">
+              <b class="mega__h">SEO-продвижение сайтов</b>
+              <ul><li><a href="#">Продвижение по&nbsp;позициям</a></li><li><a href="#">SEO-аудит сайта</a></li><li><a href="#">Продвижение по&nbsp;трафику</a></li><li><a href="#">Продвижение в&nbsp;Яндекс</a></li><li><a href="#">Продвижение в&nbsp;Google</a></li><li><a href="#">Контекстная реклама</a></li><li><a href="#">Продвижение интернет-магазина</a></li><li><a href="#">Комплексная поддержка сайтов</a></li></ul>
+            </div>
+            <div class="mega__col">
+              <b class="mega__h">Разработка мобильных приложений и&nbsp;веб-сервисов</b>
+              <ul><li><a href="#">Под&nbsp;Android</a></li><li><a href="#">Под&nbsp;iOS</a></li></ul>
+              <b class="mega__h">Маркетинг и&nbsp;PR</b>
+              <ul><li><a href="#">SMM-продвижение</a></li><li><a href="#">Управление репутацией</a></li><li><a href="#">Умная телефония</a></li><li><a href="#">Голосовые роботы</a></li></ul>
+            </div>
+            <div class="mega__col">
+              <b class="mega__h">Разработка блокчейн-технологий</b>
+              <ul><li><a href="#">Блокчейн-проектов</a></li><li><a href="#">Криптовалютных бирж</a></li><li><a href="#">Криптовалютного кошелька</a></li></ul>
+              <b class="mega__h">Разработка систем управления</b>
+              <ul><li><a href="#">CRM-системы</a></li><li><a href="#">ERP-системы</a></li><li><a href="#">Битрикс24</a></li><li><a href="#">Личные кабинеты</a></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
       <a href="https://webtronics.ru/cases">Кейсы</a>
-      <button type="button">Партнерам <i class="caret"></i></button>
+      <div class="nav__dd">
+        <button type="button" aria-expanded="false" aria-controls="megaPartners">Партнерам <i class="caret"></i></button>
+        <div class="mega mega--sm" id="megaPartners">
+          <div class="mega__box">
+            <b class="mega__h">Партнерам</b>
+            <ul><li><a href="#">Получай <b>10%</b> комиссию с&nbsp;каждого лида</a></li><li><a href="#">Получай заявки на&nbsp;<b>выгодных условиях</b></a></li></ul>
+          </div>
+        </div>
+      </div>
       <a href="https://webtronics.ru/contacts">Контакты</a>
       <a href="/blog/" class="is-active" aria-current="page">Блог</a>
     </nav>
@@ -86,9 +120,18 @@
   <div class="mnav__title">Меню</div>
   <ul class="mnav__list">
     <li><a href="https://webtronics.ru/about">О&nbsp;нас</a></li>
-    <li><a href="#">Услуги</a></li>
+    <li><details class="mnav__sub"><summary>Услуги</summary>
+      <b>Разработка сайтов</b><a href="#">Под&nbsp;ключ</a><a href="#">На&nbsp;Тильде</a><a href="#">На&nbsp;WordPress</a><a href="#">На&nbsp;OpenCart</a><a href="#">На&nbsp;1С-Битрикс</a><a href="#">На&nbsp;InSales</a>
+      <b>SEO-продвижение сайтов</b><a href="#">Продвижение по&nbsp;позициям</a><a href="#">SEO-аудит сайта</a><a href="#">Продвижение по&nbsp;трафику</a><a href="#">Продвижение в&nbsp;Яндекс</a><a href="#">Продвижение в&nbsp;Google</a><a href="#">Контекстная реклама</a><a href="#">Продвижение интернет-магазина</a><a href="#">Комплексная поддержка сайтов</a>
+      <b>Мобильные приложения и&nbsp;веб-сервисы</b><a href="#">Под&nbsp;Android</a><a href="#">Под&nbsp;iOS</a>
+      <b>Маркетинг и&nbsp;PR</b><a href="#">SMM-продвижение</a><a href="#">Управление репутацией</a><a href="#">Умная телефония</a><a href="#">Голосовые роботы</a>
+      <b>Разработка блокчейн-технологий</b><a href="#">Блокчейн-проектов</a><a href="#">Криптовалютных бирж</a><a href="#">Криптовалютного кошелька</a>
+      <b>Разработка систем управления</b><a href="#">CRM-системы</a><a href="#">ERP-системы</a><a href="#">Битрикс24</a><a href="#">Личные кабинеты</a>
+    </details></li>
     <li><a href="https://webtronics.ru/cases">Кейсы</a></li>
-    <li><a href="#">Партнерам</a></li>
+    <li><details class="mnav__sub"><summary>Партнерам</summary>
+      <a href="#">Получай <b>10%</b> комиссию с&nbsp;каждого лида</a><a href="#">Получай заявки на&nbsp;<b>выгодных условиях</b></a>
+    </details></li>
     <li><a href="https://webtronics.ru/contacts">Контакты</a></li>
     <li><a href="/blog/" style="color:#d36bff">Блог</a></li>
   </ul>
@@ -268,7 +311,7 @@
     <div class="cases">
       <article class="case" data-reveal>
         <div class="case__top">
-          <div class="case__logo">VERRA</div>
+          <div class="case__logo"><img src="assets/img/clients/verra.svg" alt="VERRA" width="142" height="51"></div>
           <div><b>Крупный салон автомобилей с&nbsp;пробегом в&nbsp;Перми</b><span>Комплексное SEO-продвижение</span></div>
         </div>
         <div class="ba">
@@ -283,9 +326,9 @@
         <a class="btn btn--grad btn--sm" href="https://webtronics.ru/cases" style="justify-self:start">Смотреть кейс</a>
       </article>
       <div class="clients">
-        <div class="client" data-reveal><div class="client__logo">Модульбанк</div><p>Первый цифровой банк для&nbsp;предпринимателей</p><div class="client__res"><b class="grad-text">×3</b><span>органический трафик</span></div></div>
-        <div class="client" data-reveal><div class="client__logo">МодульКасса</div><p>Онлайн-касса для&nbsp;розницы и&nbsp;интернет-магазинов</p><div class="client__res"><b class="grad-text">ТОП-10</b><span>по&nbsp;ключевым запросам</span></div></div>
-        <div class="client" data-reveal><div class="client__logo">ВЫИСКАЛИ</div><p>Онлайн-журнал одной из&nbsp;крупнейших страховых компаний ВСК</p><div class="client__res"><b class="grad-text">+180%</b><span>визитов из&nbsp;поиска</span></div></div>
+        <div class="client" data-reveal><div class="client__info"><div class="client__logo"><img src="assets/img/clients/modulbank.svg" alt="Модульбанк" width="263" height="52" loading="lazy"></div><p>Первый цифровой банк для&nbsp;предпринимателей</p></div><div class="client__res"><b class="grad-text">×3</b><span>органический трафик</span></div></div>
+        <div class="client" data-reveal><div class="client__info"><div class="client__logo"><img src="assets/img/clients/modulkassa.svg" alt="МодульКасса" width="258" height="65" loading="lazy"></div><p>Онлайн-касса для&nbsp;розницы и&nbsp;интернет-магазинов</p></div><div class="client__res"><b class="grad-text">ТОП-10</b><span>по&nbsp;ключевым запросам</span></div></div>
+        <div class="client" data-reveal><div class="client__info"><div class="client__logo"><img src="assets/img/clients/vyiskali.svg" alt="Выискали" width="190" height="28" loading="lazy"></div><p>Онлайн-журнал одной из&nbsp;крупнейших страховых компаний ВСК</p></div><div class="client__res"><b class="grad-text">+180%</b><span>визитов из&nbsp;поиска</span></div></div>
       </div>
     </div>
   </div>
@@ -397,9 +440,9 @@
       </div>
     </div>
     <div class="footer__badges">
-      <span>Являемся резидентом <b>astana hub</b></span>
-      <span>Аккредитованы в&nbsp;<b>минцифры</b></span>
-      <span>Являемся резидентом <b style="color:#9be34a">Сколково</b></span>
+      <a class="fbadge" href="https://astanahub.com/ru/" target="_blank" rel="nofollow noopener"><span class="fbadge__label">Резидент</span><img src="assets/img/badges/astana-hub.svg" alt="Astana Hub" width="333" height="89" loading="lazy" class="fbadge__logo fbadge__logo--astana"></a>
+      <div class="fbadge"><img src="assets/img/badges/mincifry.png" alt="" width="64" height="64" loading="lazy" class="fbadge__icon"><span class="fbadge__text">Аккредитованы<br>в&nbsp;МИНЦИФРЫ</span></div>
+      <div class="fbadge"><span class="fbadge__label">Участник</span><img src="assets/img/badges/skolkovo.svg" alt="Сколково" width="175" height="50" loading="lazy" class="fbadge__logo fbadge__logo--sk"></div>
     </div>
     <div class="footer__bottom">
       <span>Webtronics © 2010–<span id="year">2026</span></span>
