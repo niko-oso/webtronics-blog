@@ -503,11 +503,10 @@
 .tbl-wrap.has-more::after, .tbl-wrap.has-more .tbl-more { opacity: 1; visibility: visible; }
 .faq-a .tbl-wrap::after { border-radius: 0 16px 16px 0; background: linear-gradient(90deg, rgba(247,244,252,0), var(--bg) 80%); }
 @media (max-width: 760px) {
-  .tbl td:first-child, .tbl th:first-child { position: sticky; left: 0; z-index: 1; background: #fff; transition: box-shadow .2s; }
+  .tbl td:first-child, .tbl th:first-child { background: #fff; }
   .tbl th:first-child { background: #f7f4fc; }
   .faq-a .tbl td:first-child { background: var(--bg); }
   .faq-a .tbl th:first-child { background: #efeaf7; }
-  .tbl-wrap.is-scrolled .tbl td:first-child, .tbl-wrap.is-scrolled .tbl th:first-child { box-shadow: 10px 0 14px -10px rgba(54, 24, 120, .28); }
   .tbl td:first-child { min-width: 128px; max-width: 150px; }
 }
 
@@ -530,8 +529,14 @@
 .author-card__ph { padding: 2px; }
 .author-card__ph img { border-width: 3px; }
 
-/* iOS WebKit: a sticky first column inside an overflow-x table grows scrollWidth while
-   scrolling (table runs off into blank space) — keep the column static there */
-@supports (-webkit-touch-callout: none) {
-  .tbl td:first-child, .tbl th:first-child { position: static !important; box-shadow: none !important; }
+
+/* Pinned first column (≤760): a clone of the table drawn over the scroller and clipped to
+   column 1 — lives outside the scroll container, so it never stretches scrollWidth (iOS) */
+.tbl-fix { position: absolute; left: 0; top: 0; z-index: 1; overflow: hidden; pointer-events: none; border-radius: 22px 0 0 0; display: none; transition: box-shadow .2s; }
+.faq-a .tbl-fix { border-radius: 16px 0 0 0; }
+.tbl-fix .tbl { overflow: visible; box-shadow: none; border: 0; border-radius: 0; margin: 0; background: none; }
+.tbl-fix table { table-layout: auto; }
+@media (max-width: 760px) {
+  .tbl-wrap.has-scroll .tbl-fix { display: block; }
+  .tbl-wrap.is-scrolled .tbl-fix { box-shadow: 10px 0 14px -10px rgba(54, 24, 120, .28); }
 }

@@ -143,12 +143,23 @@
     // ширину берём по самой таблице, а не по scrollWidth: в WebKit липкая колонка раздувает scrollWidth
     var tb = t.querySelector('table');
     var full = function () { return Math.min(t.scrollWidth, tb ? tb.offsetWidth : t.scrollWidth); };
+    // закреплённая первая колонка: копия таблицы поверх, обрезанная по первой колонке
+    var fix = document.createElement('div'); fix.className = 'tbl-fix'; fix.setAttribute('aria-hidden', 'true');
+    var fin = document.createElement('div'); fin.className = 'tbl'; fix.appendChild(fin);
+    var ct = tb ? tb.cloneNode(true) : null;
+    if (ct) { var cap = ct.querySelector('caption'); if (cap) cap.remove(); fin.appendChild(ct); w.appendChild(fix); }
+    var syncFix = function () {
+      if (!ct || !w.classList.contains('has-scroll')) return;
+      var c1 = tb.querySelector('tr > *'); ct.style.width = tb.offsetWidth + 'px';
+      fix.style.width = (c1 ? c1.offsetWidth : 0) + 'px'; fix.style.height = ct.offsetHeight + 'px';
+    };
     var upd = function () {
       var sw = full(), max = sw - t.clientWidth;
       if (max > 2 && t.scrollLeft > max + 1) { t.scrollLeft = max; return; }
       w.classList.toggle('has-scroll', max > 2);
       w.classList.toggle('has-more', max > 2 && t.scrollLeft < max - 2); w.classList.toggle('is-scrolled', t.scrollLeft > 2);
       if (max > 2) { var bw = bar.clientWidth, tw = Math.min(bw, Math.max(36, bw * t.clientWidth / sw)), p = Math.min(1, Math.max(0, t.scrollLeft / max)); th.style.width = tw + 'px'; th.style.transform = 'translateX(' + ((bw - tw) * p) + 'px)'; }
+      syncFix();
     };
     var drag = null;
     bar.addEventListener('pointerdown', function (e) {
