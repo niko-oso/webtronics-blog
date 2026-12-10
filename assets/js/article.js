@@ -140,14 +140,19 @@
     // свой ползунок: iOS Safari не даёт стилизовать системный и прячет его
     var bar = document.createElement('div'); bar.className = 'tbl-bar'; bar.setAttribute('aria-hidden', 'true');
     var th = document.createElement('i'); bar.appendChild(th); w.appendChild(bar);
+    // ширину берём по самой таблице, а не по scrollWidth: в WebKit липкая колонка раздувает scrollWidth
+    var tb = t.querySelector('table');
+    var full = function () { return Math.min(t.scrollWidth, tb ? tb.offsetWidth : t.scrollWidth); };
     var upd = function () {
-      var max = t.scrollWidth - t.clientWidth; w.classList.toggle('has-scroll', max > 2);
+      var sw = full(), max = sw - t.clientWidth;
+      if (max > 2 && t.scrollLeft > max + 1) { t.scrollLeft = max; return; }
+      w.classList.toggle('has-scroll', max > 2);
       w.classList.toggle('has-more', max > 2 && t.scrollLeft < max - 2); w.classList.toggle('is-scrolled', t.scrollLeft > 2);
-      if (max > 2) { var bw = bar.clientWidth, tw = Math.max(36, bw * t.clientWidth / t.scrollWidth); th.style.width = tw + 'px'; th.style.transform = 'translateX(' + ((bw - tw) * t.scrollLeft / max) + 'px)'; }
+      if (max > 2) { var bw = bar.clientWidth, tw = Math.min(bw, Math.max(36, bw * t.clientWidth / sw)), p = Math.min(1, Math.max(0, t.scrollLeft / max)); th.style.width = tw + 'px'; th.style.transform = 'translateX(' + ((bw - tw) * p) + 'px)'; }
     };
     var drag = null;
     bar.addEventListener('pointerdown', function (e) {
-      e.preventDefault(); var r = bar.getBoundingClientRect(), tw = th.offsetWidth, max = t.scrollWidth - t.clientWidth;
+      e.preventDefault(); var r = bar.getBoundingClientRect(), tw = th.offsetWidth, max = full() - t.clientWidth;
       var tx = th.getBoundingClientRect().left - r.left;
       if (e.clientX < r.left + tx || e.clientX > r.left + tx + tw) { t.scrollLeft = (e.clientX - r.left - tw / 2) / (r.width - tw) * max; }
       drag = { x: e.clientX, s: t.scrollLeft, k: max / Math.max(1, r.width - tw) }; bar.setPointerCapture(e.pointerId);

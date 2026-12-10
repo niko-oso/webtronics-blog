@@ -529,3 +529,9 @@
 .aside-cta__who img { box-shadow: none; outline: 1.5px solid rgba(201, 42, 232, .9); outline-offset: 2px; }
 .author-card__ph { padding: 2px; }
 .author-card__ph img { border-width: 3px; }
+
+/* iOS WebKit: a sticky first column inside an overflow-x table grows scrollWidth while
+   scrolling (table runs off into blank space) — keep the column static there */
+@supports (-webkit-touch-callout: none) {
+  .tbl td:first-child, .tbl th:first-child { position: static !important; box-shadow: none !important; }
+}
