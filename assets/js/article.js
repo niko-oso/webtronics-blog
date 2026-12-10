@@ -137,7 +137,23 @@
     t.parentNode.insertBefore(w, t); w.appendChild(t);
     var b = document.createElement('button'); b.type = 'button'; b.className = 'tbl-more'; b.setAttribute('aria-label', 'Прокрутить таблицу');
     b.innerHTML = '<svg width="18" height="18"><use href="#i-arrow"/></svg>'; w.appendChild(b);
-    var upd = function () { var max = t.scrollWidth - t.clientWidth; w.classList.toggle('has-more', max > 2 && t.scrollLeft < max - 2); w.classList.toggle('is-scrolled', t.scrollLeft > 2); };
+    // свой ползунок: iOS Safari не даёт стилизовать системный и прячет его
+    var bar = document.createElement('div'); bar.className = 'tbl-bar'; bar.setAttribute('aria-hidden', 'true');
+    var th = document.createElement('i'); bar.appendChild(th); w.appendChild(bar);
+    var upd = function () {
+      var max = t.scrollWidth - t.clientWidth; w.classList.toggle('has-scroll', max > 2);
+      w.classList.toggle('has-more', max > 2 && t.scrollLeft < max - 2); w.classList.toggle('is-scrolled', t.scrollLeft > 2);
+      if (max > 2) { var bw = bar.clientWidth, tw = Math.max(36, bw * t.clientWidth / t.scrollWidth); th.style.width = tw + 'px'; th.style.transform = 'translateX(' + ((bw - tw) * t.scrollLeft / max) + 'px)'; }
+    };
+    var drag = null;
+    bar.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); var r = bar.getBoundingClientRect(), tw = th.offsetWidth, max = t.scrollWidth - t.clientWidth;
+      var tx = th.getBoundingClientRect().left - r.left;
+      if (e.clientX < r.left + tx || e.clientX > r.left + tx + tw) { t.scrollLeft = (e.clientX - r.left - tw / 2) / (r.width - tw) * max; }
+      drag = { x: e.clientX, s: t.scrollLeft, k: max / Math.max(1, r.width - tw) }; bar.setPointerCapture(e.pointerId);
+    });
+    bar.addEventListener('pointermove', function (e) { if (drag) t.scrollLeft = drag.s + (e.clientX - drag.x) * drag.k; });
+    bar.addEventListener('pointerup', function () { drag = null; }); bar.addEventListener('pointercancel', function () { drag = null; });
     b.addEventListener('click', function () { t.scrollBy({ left: t.clientWidth * .6, behavior: 'smooth' }); });
     t.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); if (window.ResizeObserver) new ResizeObserver(upd).observe(t); upd();
   });

@@ -657,7 +657,7 @@ a:hover .cover__img, .card:hover .cover__img { transform: scale(1.04); }
   .header .logo { gap: 8px; }
 }
 /* Низ подвала не перекрывается плавающими кнопками «подарок» и «наверх» */
-.footer__bottom { padding-bottom: 84px; }
+.footer__bottom { padding-bottom: 0; }
 
 /* Планшет (2 колонки): карточка без пары — на всю ширину, горизонтально */
 @media (min-width: 761px) and (max-width: 1080px) {

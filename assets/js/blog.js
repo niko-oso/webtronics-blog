@@ -482,9 +482,10 @@
       requestAnimationFrame(function () {
         ticking = false;
         var y = window.pageYOffset;
+        var fb = document.querySelector(".footer__bottom"), atFoot = fb && fb.getBoundingClientRect().top < innerHeight - 16;
         $('#header').classList.toggle('is-scrolled', y > 10);
-        fab.classList.toggle('is-visible', y > hero.offsetHeight * .8 && !slide.classList.contains('is-visible'));
-        toTop.classList.toggle('is-visible', y > innerHeight && !slide.classList.contains('is-visible'));
+        fab.classList.toggle('is-visible', y > hero.offsetHeight * .8 && !slide.classList.contains('is-visible') && !atFoot);
+        toTop.classList.toggle('is-visible', y > innerHeight && !slide.classList.contains('is-visible') && !atFoot);
         var depth = (y + innerHeight) / document.documentElement.scrollHeight;
         if (depth > .55) showSlide('scroll');
       });

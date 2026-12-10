@@ -482,15 +482,16 @@
 
 /* Tables: horizontal scroll lives inside the card; brand scrollbar sits above the
    bottom edge (transparent border) and clear of the rounded corners */
-@supports not selector(::-webkit-scrollbar) { .tbl { scrollbar-width: thin; scrollbar-color: #b07cf7 #f3eefb; } }
-@media (max-width: 760px) {
-  .tbl { border-bottom: 12px solid transparent; background-clip: border-box; }
-  .tbl caption { padding-bottom: 10px; }
-}
-.tbl::-webkit-scrollbar { height: 6px; }
-.tbl::-webkit-scrollbar-track { margin: 0 24px; border-radius: 6px; background: #f3eefb; }
-.tbl::-webkit-scrollbar-thumb { border-radius: 6px; background: linear-gradient(90deg, #8b2cf5, #c92ae8); }
-.tbl::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+/* native bar hidden everywhere (iOS Safari can't style it and shows it only mid-swipe);
+   a custom bar drawn by article.js looks the same in every browser */
+.tbl { scrollbar-width: none; }
+.tbl::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.tbl-wrap.has-scroll .tbl { border-bottom: 16px solid transparent; background-clip: border-box; }
+.tbl-wrap.has-scroll .tbl caption { padding-bottom: 8px; }
+.tbl-bar { position: absolute; left: 24px; right: 24px; bottom: 6px; z-index: 2; height: 6px; border-radius: 6px; background: #f3eefb; display: none; touch-action: none; cursor: pointer; }
+.tbl-bar::before { content: ''; position: absolute; left: 0; right: 0; top: -8px; bottom: -8px; }
+.tbl-bar i { position: absolute; top: 0; left: 0; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #8b2cf5, #c92ae8); cursor: grab; }
+.tbl-wrap.has-scroll .tbl-bar { display: block; }
 
 /* Table scroll affordance: sticky first column, right fade + arrow while more is hidden */
 .tbl-wrap { position: relative; }
@@ -509,3 +510,22 @@
   .tbl-wrap.is-scrolled .tbl td:first-child, .tbl-wrap.is-scrolled .tbl th:first-child { box-shadow: 10px 0 14px -10px rgba(54, 24, 120, .28); }
   .tbl td:first-child { min-width: 128px; max-width: 150px; }
 }
+
+/* Template CTA among components: dark aurora + glass shapes, like the digest card */
+.comp--cta { background: var(--grain), var(--aurora); box-shadow: 0 30px 60px -30px rgba(30, 10, 80, .7); }
+.comp--cta::after { right: -46px; top: -54px; width: 210px; height: 210px; border: 0; border-radius: 0; background: url(../img/shapes/glass-violet.svg) center / contain no-repeat; pointer-events: none; }
+.comp--cta h4 { position: relative; max-width: 88%; }
+.comp--cta p { color: rgba(236, 230, 255, .72); }
+.comp--cta .btn, .comp--cta .btn:hover { color: #fff; background: var(--grad); box-shadow: 0 14px 30px -12px rgba(201, 42, 232, .7); }
+.comp--cta .btn:hover { background: var(--grad-hover); }
+
+/* AI banner: smaller figure */
+.ai-banner { grid-template-columns: auto minmax(0, 1fr); gap: 32px; }
+.ai-banner b { font-size: 56px; white-space: nowrap; }
+@media (max-width: 760px) { .ai-banner { grid-template-columns: 1fr; gap: 10px; } .ai-banner b { font-size: 46px; } }
+
+/* Avatar rings: one consistent weight across the page (2px ring, 2px gap) */
+.byline img, .xtip img, .xquote figcaption img, .expert img { box-shadow: none; outline: 2px solid rgba(201, 42, 232, .9); outline-offset: 2px; }
+.aside-cta__who img { box-shadow: none; outline: 1.5px solid rgba(201, 42, 232, .9); outline-offset: 2px; }
+.author-card__ph { padding: 2px; }
+.author-card__ph img { border-width: 3px; }
