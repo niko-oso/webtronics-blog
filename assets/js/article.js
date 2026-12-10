@@ -64,7 +64,7 @@
     var y = window.pageYOffset, top = prose.getBoundingClientRect().top + y;
     var pct = Math.max(0, Math.min(1, (y + innerHeight * .35 - top) / prose.offsetHeight));
     var p = Math.round(pct * 100) + '%';
-    bar.firstChild.style.width = p; $('#tocBar').style.width = p; $('#mtocBar').style.width = p;
+    bar.firstChild.style.width = p; $('#mtocBar').style.width = p;
     $('#tocPct').textContent = p;
     var off = headerOffset() + 40, idx = -1;
     heads.forEach(function (h, i) { if (h.getBoundingClientRect().top <= off) idx = i; });
@@ -131,6 +131,16 @@
   /* ---------- Читайте также: статьи того же маршрута ---------- */
   $('#related').innerHTML = [10, 9, 6].map(function (id) { return W.card(W.byId(id)).replace('<article class="card ', '<article data-reveal class="card '); }).join('');
 
+  // таблицы: затухание и стрелка справа, пока есть что прокручивать
+  [].forEach.call(document.querySelectorAll('.tbl'), function (t) {
+    var w = document.createElement('div'); w.className = 'tbl-wrap';
+    t.parentNode.insertBefore(w, t); w.appendChild(t);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'tbl-more'; b.setAttribute('aria-label', 'Прокрутить таблицу');
+    b.innerHTML = '<svg width="18" height="18"><use href="#i-arrow"/></svg>'; w.appendChild(b);
+    var upd = function () { var max = t.scrollWidth - t.clientWidth; w.classList.toggle('has-more', max > 2 && t.scrollLeft < max - 2); w.classList.toggle('is-scrolled', t.scrollLeft > 2); };
+    b.addEventListener('click', function () { t.scrollBy({ left: t.clientWidth * .6, behavior: 'smooth' }); });
+    t.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); if (window.ResizeObserver) new ResizeObserver(upd).observe(t); upd();
+  });
   update();
   W.reveal();
   // переход по ссылке с якорем — с учётом липкой шапки

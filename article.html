@@ -98,7 +98,6 @@
         <button type="button" aria-expanded="false" aria-controls="megaPartners">Партнерам <i class="caret"></i></button>
         <div class="mega mega--sm" id="megaPartners">
           <div class="mega__box">
-            <b class="mega__h">Партнерам</b>
             <ul><li><a href="#">Получай <b>10%</b> комиссию с&nbsp;каждого лида</a></li><li><a href="#">Получай заявки на&nbsp;<b>выгодных условиях</b></a></li></ul>
           </div>
         </div>
@@ -113,7 +112,7 @@
       </div>
       <div class="header__phone"><a href="tel:+74954144055">+7 (495) 414 40 55</a><a href="mailto:sale@webtronics.ru">sale@webtronics.ru</a></div>
       <button class="btn btn--grad btn--sm" type="button" data-open="callback">Заказать звонок</button>
-      <button class="burger" type="button" aria-label="Меню" data-open-menu><span></span></button>
+      <button class="burger" type="button" aria-label="Меню" data-open-menu><svg width="18" height="14" viewBox="0 0 18 14" shape-rendering="crispEdges" aria-hidden="true"><rect y="0" width="18" height="2"/><rect y="6" width="18" height="2"/><rect y="12" width="18" height="2"/></svg></button>
     </div>
   </div>
 </header>
@@ -142,8 +141,10 @@
     <li><a href="index.html" style="color:#d36bff">Блог</a></li>
   </ul>
   <div class="mnav__bottom">
-    <a href="tel:+74954144055" style="font-size:20px;font-weight:600">+7 (495) 414 40 55</a>
-    <a href="mailto:sale@webtronics.ru" style="color:rgba(255,255,255,.7)">sale@webtronics.ru</a>
+    <div class="mnav__contacts">
+      <div class="mnav__phone"><a href="tel:+74954144055">+7 (495) 414 40 55</a><a href="mailto:sale@webtronics.ru">sale@webtronics.ru</a></div>
+      <div class="msgr"><a class="wa" href="#" aria-label="WhatsApp"><svg width="20" height="20"><use href="#i-wa"/></svg></a><a class="tg" href="#" aria-label="Telegram"><svg width="19" height="19"><use href="#i-tg"/></svg></a></div>
+    </div>
     <button class="btn btn--grad" type="button" data-open="callback">Заказать звонок</button>
   </div>
 </div>
@@ -190,7 +191,6 @@
   <aside class="aside">
     <nav class="toc" aria-label="Содержание">
       <div class="toc__head"><b>Содержание</b><span class="toc__pct" id="tocPct">0%</span></div>
-      <div class="toc__bar"><i id="tocBar"></i></div>
       <ol id="tocList"></ol>
     </nav>
     <div class="aside-cta">
@@ -233,7 +233,7 @@
 
     <figure class="fig">
       <div class="fig__box">
-        <svg viewBox="0 0 760 360" role="img" aria-labelledby="cycT">
+        <svg class="cyc-d" viewBox="0 0 760 360" role="img" aria-labelledby="cycT">
           <title id="cycT">Цикл SEO-стратегии: цель, анализ, план, внедрение, измерение, корректировка</title>
           <defs>
             <linearGradient id="cycG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b2cf5"/><stop offset="1" stop-color="#c92ae8"/></linearGradient>
@@ -261,14 +261,30 @@
             <g transform="translate(164 120)"><rect x="-90" y="-26" width="180" height="52" rx="26" fill="#fff" filter="url(#cycS)"/><circle cx="-64" cy="0" r="16" fill="url(#cycG)"/><text x="-64" y="5" text-anchor="middle" fill="#fff" font-size="14">6</text><text x="-40" y="6">Корректировка</text></g>
           </g>
         </svg>
-        <ol class="cycle-list">
-          <li><span><b>Цель</b> — заявки и&nbsp;выручка из&nbsp;поиска</span></li>
-          <li><span><b>Анализ</b> — ниша, конкуренты, сайт</span></li>
-          <li><span><b>План</b> — приоритеты и&nbsp;сроки</span></li>
-          <li><span><b>Внедрение</b> — техника, контент, ссылки</span></li>
-          <li><span><b>Измерение</b> — KPI и&nbsp;отчёты</span></li>
-          <li><span><b>Корректировка</b> — и&nbsp;снова по&nbsp;кругу</span></li>
-        </ol>
+        <svg class="cyc-m" viewBox="-14 12 368 456" aria-hidden="true">
+          <defs><linearGradient id="cycGm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b2cf5"/><stop offset="1" stop-color="#c92ae8"/></linearGradient><filter id="cycSm" x="-20%" y="-40%" width="140%" height="200%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#361878" flood-opacity=".16"/></filter></defs>
+          <ellipse cx="170" cy="240" rx="100" ry="190" fill="none" stroke="#cdb3f7" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <g fill="#a774f5">
+            <path d="M-7-7L5 0-7 7z" transform="translate(231.6 90.3) rotate(56)"/>
+            <path d="M-7-7L5 0-7 7z" transform="translate(270 240) rotate(90)"/>
+            <path d="M-7-7L5 0-7 7z" transform="translate(231.6 389.7) rotate(124)"/>
+            <path d="M-7-7L5 0-7 7z" transform="translate(108.4 389.7) rotate(236)"/>
+            <path d="M-7-7L5 0-7 7z" transform="translate(70 240) rotate(270)"/>
+            <path d="M-7-7L5 0-7 7z" transform="translate(108.4 90.3) rotate(304)"/>
+          </g>
+          <circle cx="170" cy="240" r="58" fill="url(#cycGm)" filter="url(#cycSm)"/>
+          <circle cx="170" cy="240" r="70" fill="none" stroke="#c92ae8" stroke-opacity=".18" stroke-width="9"/>
+          <text x="170" y="235" text-anchor="middle" font-family="Manrope, Inter, sans-serif" font-size="17" font-weight="800" fill="#fff">SEO-</text>
+          <text x="170" y="256" text-anchor="middle" font-family="Manrope, Inter, sans-serif" font-size="17" font-weight="800" fill="#fff">стратегия</text>
+          <g font-family="Manrope, Inter, sans-serif" font-size="15" font-weight="700" fill="#110c22">
+            <g transform="translate(170 50)"><rect x="-52" y="-24" width="104" height="48" rx="24" fill="#fff" filter="url(#cycSm)"/><circle cx="-28" cy="0" r="15" fill="url(#cycGm)"/><text x="-28" y="5" text-anchor="middle" fill="#fff" font-size="13">1</text><text x="-5" y="5.5">Цель</text></g>
+            <g transform="translate(256 131)"><rect x="-58" y="-24" width="116" height="48" rx="24" fill="#fff" filter="url(#cycSm)"/><circle cx="-34" cy="0" r="15" fill="url(#cycGm)"/><text x="-34" y="5" text-anchor="middle" fill="#fff" font-size="13">2</text><text x="-11" y="5.5">Анализ</text></g>
+            <g transform="translate(252 349)"><rect x="-52" y="-24" width="104" height="48" rx="24" fill="#fff" filter="url(#cycSm)"/><circle cx="-28" cy="0" r="15" fill="url(#cycGm)"/><text x="-28" y="5" text-anchor="middle" fill="#fff" font-size="13">3</text><text x="-5" y="5.5">План</text></g>
+            <g transform="translate(170 430)"><rect x="-72" y="-24" width="144" height="48" rx="24" fill="#fff" filter="url(#cycSm)"/><circle cx="-48" cy="0" r="15" fill="url(#cycGm)"/><text x="-48" y="5" text-anchor="middle" fill="#fff" font-size="13">4</text><text x="-25" y="5.5">Внедрение</text></g>
+            <g transform="translate(90 349)"><rect x="-72" y="-24" width="144" height="48" rx="24" fill="#fff" filter="url(#cycSm)"/><circle cx="-48" cy="0" r="15" fill="url(#cycGm)"/><text x="-48" y="5" text-anchor="middle" fill="#fff" font-size="13">5</text><text x="-25" y="5.5">Измерение</text></g>
+            <g transform="translate(92 131)"><rect x="-84" y="-24" width="168" height="48" rx="24" fill="#fff" filter="url(#cycSm)"/><circle cx="-60" cy="0" r="15" fill="url(#cycGm)"/><text x="-60" y="5" text-anchor="middle" fill="#fff" font-size="13">6</text><text x="-37" y="5.5">Корректировка</text></g>
+          </g>
+        </svg>
       </div>
       <figcaption>Стратегия работает циклом: после каждого измерения план уточняется</figcaption>
     </figure>
@@ -522,8 +538,8 @@
           <p>Занимается продвижением сайтов с&nbsp;2010 года. Лично проверяет стратегии и&nbsp;отчёты по&nbsp;ключевым проектам агентства, пишет о&nbsp;SEO, аналитике и&nbsp;управлении <span style="white-space:nowrap">digital-командами</span>.</p>
           <div class="author-card__stats"><span><b>15</b>лет в&nbsp;SEO</span><span><b>200+</b>проектов</span><span><b>4</b>статьи в&nbsp;блоге</span></div>
           <div class="author-card__btns">
-            <a class="link-more" href="index.html#experts"><span>Все статьи автора</span><svg width="16" height="16"><use href="#i-arrow"/></svg></a>
-            <button class="btn btn--outline btn--sm" type="button" data-open="callback" data-track="author_question">Задать вопрос автору</button>
+            <a class="btn btn--grad btn--sm" href="index.html#experts">Все статьи автора</a>
+            <button class="btn btn--sm btn--ring" type="button" data-open="callback" data-track="author_question">Задать вопрос автору</button>
           </div>
         </div>
       </section>

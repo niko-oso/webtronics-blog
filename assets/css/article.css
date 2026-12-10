@@ -36,14 +36,12 @@
 .ahero__cover img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 22px; }
 
 /* ---------- Сетка: оглавление + текст ---------- */
-.awrap { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 56px; align-items: start; padding-top: 72px; padding-bottom: 104px; }
+.awrap { display: grid; grid-template-columns: 316px minmax(0, 1fr); gap: 64px; align-items: start; padding-top: 72px; padding-bottom: 104px; }
 .aside { position: sticky; top: calc(var(--header-h) + 24px); display: grid; gap: 20px; }
 .toc { padding: 22px 16px 14px; border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
 .toc__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 8px 14px; }
 .toc__head b { font-family: var(--font-head); font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
 .toc__pct { min-width: 46px; height: 26px; padding: 0 10px; display: inline-grid; place-items: center; border-radius: 100px; background: var(--violet-soft); color: var(--violet); font-family: var(--font-head); font-size: 13px; font-weight: 800; }
-.toc__bar { height: 4px; margin: 0 8px 12px; border-radius: 4px; background: #f0ebf9; overflow: hidden; }
-.toc__bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--grad); transition: width .15s; }
 .toc ol { max-height: calc(100vh - var(--header-h) - 330px); overflow-y: auto; counter-reset: toc; margin-right: -8px; padding-right: 8px; overscroll-behavior: contain; }
 /* полоса прокрутки оглавления — тонкая, в цветах бренда, без стрелок */
 @supports not selector(::-webkit-scrollbar) { .toc ol { scrollbar-width: thin; scrollbar-color: #c9a8fb #f3eefb; } }
@@ -130,8 +128,8 @@
 .fig { margin: 36px 0 0; }
 .fig__box { padding: 20px; border-radius: 28px; background: var(--grad-soft); }
 .fig__box svg { display: block; width: 100%; height: auto; }
+.fig__box .cyc-m { display: none; }
 .fig figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(--muted-2); }
-.cycle-list { display: none; }
 
 /* 7 компонентов */
 .comps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
@@ -311,7 +309,7 @@
 @media (max-width: 1240px) {
   .ahero__in { grid-template-columns: minmax(0, 1fr) 430px; gap: 48px; }
   .ahero h1 { font-size: 42px; }
-  .awrap { grid-template-columns: 240px minmax(0, 1fr); gap: 48px; }
+  .awrap { grid-template-columns: 276px minmax(0, 1fr); gap: 44px; }
   .tbl th { white-space: normal; letter-spacing: .04em; }
   .tbl td:first-child { min-width: 130px; }
 }
@@ -369,12 +367,10 @@
   .note { padding: 18px 18px; gap: 14px; font-size: 15.5px; }
   .xtip { grid-template-columns: 1fr; gap: 14px; padding: 22px 20px; font-size: 15.5px; }
   .xtip img { width: 52px; height: 52px; }
-  .fig__box { padding: 0; background: none; }
-  .fig__box svg { display: none; }
-  .cycle-list { display: grid; gap: 8px; counter-reset: cyc; padding: 18px; border-radius: 24px; background: var(--grad-soft); }
-  .cycle-list li { counter-increment: cyc; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #fff; box-shadow: 0 10px 22px -16px rgba(54, 24, 120, .4); font-size: 15px; line-height: 1.35; }
-  .cycle-list li::before { content: counter(cyc); flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--grad); color: #fff; font-family: var(--font-head); font-size: 14px; font-weight: 800; }
-  .cycle-list b { color: var(--ink); }
+  .fig__box { padding: 12px 8px; border-radius: 24px; }
+  .fig__box .cyc-d { display: none; }
+  .fig__box .cyc-m { display: block; max-width: 400px; margin: 0 auto; overflow: visible; }
+  .fig__box { padding: 16px 8px 24px; }
   .comps, .mistakes, .outline { grid-template-columns: 1fr; gap: 12px; }
   .comp, .mst { padding: 20px 20px 18px; }
   .step { grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding-bottom: 36px; }
@@ -431,4 +427,85 @@
   .xquote::before { width: 40px; height: 40px; margin-bottom: 14px; background-size: 24px, auto; }
   .xquote blockquote, .xquote figcaption { grid-column: 1; grid-row: auto; }
   .xquote blockquote { font-size: 17px; }
+}
+
+/* Кнопка «Забрать шаблон стратегии»: хвост в span не должен получать flex-gap (было двойное расстояние) */
+.btn > .hide-m { margin-left: -10px; }
+
+/* Планшет: обложка на всю ширину колонки, таблицы помещаются без прокрутки */
+@media (min-width: 761px) and (max-width: 1080px) {
+  .ahero__cover { max-width: none; }
+  .tbl th, .tbl td { padding: 12px 12px; }
+  .tbl th { font-size: 11.5px; letter-spacing: .03em; }
+  .tbl td:first-child { min-width: 0; }
+  .tbl table { font-size: 14.5px; }
+}
+
+/* Узкий телефон: шаги без бокового отступа — номер рядом с заголовком, текст и таблицы на всю ширину */
+@media (max-width: 420px) {
+  .step { grid-template-columns: 38px minmax(0, 1fr); column-gap: 12px; row-gap: 0; align-items: center; }
+  .step::before { display: none; }
+  .step__n { width: 38px; height: 38px; font-size: 15px; }
+  .step__body { display: contents; }
+  .step__body > * { grid-column: 1 / -1; }
+  .prose .step__body > h3:first-child { grid-column: 2; margin-top: 0; }
+}
+
+/* Sidebar fits the viewport height: TOC list shrinks and scrolls, CTA stays whole */
+@media (min-width: 1081px) {
+  .aside { display: flex; flex-direction: column; gap: 20px; max-height: calc(100vh - var(--header-h) - 48px); max-height: calc(100dvh - var(--header-h) - 48px); }
+  .toc { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .toc__head { flex: none; }
+  .toc ol { flex: 0 1 auto; min-height: 96px; max-height: none; }
+  .aside-cta { flex: none; }
+}
+@media (min-width: 1081px) and (max-height: 620px) {
+  .aside-cta { display: none; }
+}
+
+/* Sources: list sits right under the summary */
+.sources ol, .prose .sources ol { margin-top: 0; padding-top: 2px; }
+
+/* Author stats pills: text centred vertically */
+.author-card__stats span { display: inline-block; height: 40px; padding: 0 16px; line-height: 40px; white-space: nowrap; }
+.author-card__stats b { margin-right: 6px; line-height: 1; }
+
+
+/* Template banner on tablet / narrow desktop: e-mail field and button stacked */
+@media (min-width: 761px) and (max-width: 900px) {
+  .amagnet { grid-template-columns: 190px minmax(0, 1fr); gap: 32px; padding: 34px 32px; }
+  .amagnet .doc { width: 170px; }
+  .amagnet .magnet__form { flex-direction: column; }
+  .amagnet .magnet__form .btn { width: 100%; }
+  .amagnet .magnet__form .field { flex: none; }
+}
+
+/* Tables: horizontal scroll lives inside the card; brand scrollbar sits above the
+   bottom edge (transparent border) and clear of the rounded corners */
+@supports not selector(::-webkit-scrollbar) { .tbl { scrollbar-width: thin; scrollbar-color: #b07cf7 #f3eefb; } }
+@media (max-width: 760px) {
+  .tbl { border-bottom: 12px solid transparent; background-clip: border-box; }
+  .tbl caption { padding-bottom: 10px; }
+}
+.tbl::-webkit-scrollbar { height: 6px; }
+.tbl::-webkit-scrollbar-track { margin: 0 24px; border-radius: 6px; background: #f3eefb; }
+.tbl::-webkit-scrollbar-thumb { border-radius: 6px; background: linear-gradient(90deg, #8b2cf5, #c92ae8); }
+.tbl::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+
+/* Table scroll affordance: sticky first column, right fade + arrow while more is hidden */
+.tbl-wrap { position: relative; }
+.prose .tbl-wrap { margin-top: 28px; }
+.tbl-wrap > .tbl { margin-top: 0; }
+.tbl-wrap::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 64px; border-radius: 0 22px 22px 0; background: linear-gradient(90deg, rgba(255,255,255,0), #fff 80%); pointer-events: none; opacity: 0; transition: opacity .2s; }
+.tbl-more { position: absolute; top: 50%; right: 10px; z-index: 2; width: 34px; height: 34px; margin-top: -17px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: var(--grad); box-shadow: 0 8px 18px -6px rgba(139, 44, 245, .6); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s, transform .2s; }
+.tbl-more:hover { transform: translateX(2px); }
+.tbl-wrap.has-more::after, .tbl-wrap.has-more .tbl-more { opacity: 1; visibility: visible; }
+.faq-a .tbl-wrap::after { border-radius: 0 16px 16px 0; background: linear-gradient(90deg, rgba(247,244,252,0), var(--bg) 80%); }
+@media (max-width: 760px) {
+  .tbl td:first-child, .tbl th:first-child { position: sticky; left: 0; z-index: 1; background: #fff; transition: box-shadow .2s; }
+  .tbl th:first-child { background: #f7f4fc; }
+  .faq-a .tbl td:first-child { background: var(--bg); }
+  .faq-a .tbl th:first-child { background: #efeaf7; }
+  .tbl-wrap.is-scrolled .tbl td:first-child, .tbl-wrap.is-scrolled .tbl th:first-child { box-shadow: 10px 0 14px -10px rgba(54, 24, 120, .28); }
+  .tbl td:first-child { min-width: 128px; max-width: 150px; }
 }

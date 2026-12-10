@@ -359,7 +359,7 @@ body { color: var(--text); font-feature-settings: 'cv11', 'ss01'; }
   .eyebrow { font-size: 12px; margin-bottom: 12px; }
   .sec-head { margin-bottom: 32px; }
   .sec-head__sub { font-size: 16px; }
-  .hero__in { padding-top: 36px; padding-bottom: 56px; }
+  .hero__in { padding-top: 36px; padding-bottom: 56px; gap: 32px; }
   .hero h1 { font-size: 40px; }
   .hero h1 .pill { padding: 0 16px 5px; }
   .hero__text { font-size: 16px; }
@@ -454,9 +454,9 @@ body { color: var(--text); font-feature-settings: 'cv11', 'ss01'; }
 .dd__list button.is-sel { color: var(--violet); font-weight: 700; }
 .dd__list button.is-sel::after { content: ''; position: absolute; right: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%238b2cf5' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 
-/* ---------- «Подписаться» у рубрик: белая, контур и текст фирменного цвета ---------- */
-.rubrics__sub, .rubrics__sub:hover { border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; color: var(--violet); box-shadow: 0 8px 20px -12px rgba(139, 44, 245, .55); }
-.rubrics__sub:hover { background: var(--grad) border-box; color: #fff; box-shadow: 0 12px 26px -10px rgba(139, 44, 245, .8); }
+/* ---------- «Подписаться» у рубрик: белая, контур и текст фирменного цвета; при наведении — заливка градиентом ---------- */
+.rubrics__sub, .rubrics__sub:hover, .btn--ring, .btn--ring:hover { border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; color: var(--violet); box-shadow: 0 8px 20px -12px rgba(139, 44, 245, .55); }
+.rubrics__sub:hover, .btn--ring:hover { background: var(--grad) border-box; color: #fff; box-shadow: 0 12px 26px -10px rgba(139, 44, 245, .8); }
 
 /* ---------- Ответы читателям: баланс колонок, читаемые поля ---------- */
 .qa { align-items: start; }
@@ -498,7 +498,7 @@ body { color: var(--text); font-feature-settings: 'cv11', 'ss01'; }
 .mega li a::before { content: ''; position: absolute; left: 8px; top: 15px; width: 5px; height: 5px; border-radius: 50%; background: var(--grad); }
 .mega li a:hover { background: #f3eefc; color: var(--violet); }
 .mega li a b { font-weight: 700; color: var(--violet); }
-.mega--sm .mega__box { width: 470px; }
+.mega--sm .mega__box { width: max-content; max-width: 470px; padding: 22px 30px; }
 .mega--sm li a { font-size: 16px; padding-top: 9px; padding-bottom: 9px; }
 .mega--sm li a::before { top: 18px; }
 @media (max-width: 1240px) { .mega__grid { gap: 22px; padding: 30px 28px; } .mega__h { font-size: 16px; } }
@@ -526,7 +526,9 @@ body { color: var(--text); font-feature-settings: 'cv11', 'ss01'; }
 
 /* Фото-обложка (пока только у «Статьи месяца») */
 .cover--img::before { display: none; }
-.cover__img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+/* у фото-обложек нет тёмной подложки: иначе она просвечивает тонкой каймой по скруглённым краям */
+.cover--img { background: transparent; }
+.cover__img { position: absolute; inset: -1px; z-index: -1; width: calc(100% + 2px); height: calc(100% + 2px); object-fit: cover; object-position: 50% 45%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 a:hover .cover__img, .card:hover .cover__img { transform: scale(1.04); }
 .cover--img .cover__tag { background: rgba(14,9,34,.55); box-shadow: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 
@@ -577,3 +579,141 @@ a:hover .cover__img, .card:hover .cover__img { transform: scale(1.04); }
 .route:nth-child(1) { --route-art: url(../img/shapes/route-1.svg); }
 .route:nth-child(2) { --route-art: url(../img/shapes/route-2.svg); }
 .route:nth-child(3) { --route-art: url(../img/shapes/route-3.svg); }
+
+/* Поиск на телефоне: ровная круглая кнопка с белой лупой, без дублирующей иконки слева */
+@media (max-width: 760px) {
+  .search__box { height: 60px; padding: 6px 6px 6px 22px; }
+  .search__box > svg { display: none; }
+  .search__box input { padding: 0 12px 0 0; }
+  .search__box .btn { flex: none; width: 48px; height: 48px; padding: 0; border-radius: 50%; }
+  .search__box .btn svg { color: #fff; }
+}
+
+/* Кнопки в шапках секций на телефоне — на всю ширину: текст по центру, стрелка справа */
+@media (max-width: 760px) {
+  .sec-head { align-items: stretch; }
+  .sec-head > .link-more { position: relative; justify-content: center; width: 100%; height: 52px; padding: 0 52px; font-size: 15px; }
+  .sec-head > .link-more svg { position: absolute; right: 8px; top: 50%; width: 36px; height: 36px; padding: 10px; transform: translateY(-50%); }
+  .sec-head > .link-more:hover svg { transform: translate(3px, -50%); }
+}
+
+/* Акцентная кнопка в шапке секции — в стилистике «Подписаться»: белая, градиентный контур, текст фирменного цвета; при наведении — заливка */
+.link-more--accent, .section--dark .link-more--accent { border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; color: var(--violet); box-shadow: 0 8px 20px -12px rgba(139, 44, 245, .55); transition: color .2s, box-shadow .2s; }
+.link-more--accent svg { background: var(--grad); color: #fff; transition: transform .2s, background .2s, color .2s; }
+.link-more--accent:hover { background: var(--grad) border-box; color: #fff; box-shadow: 0 12px 26px -10px rgba(139, 44, 245, .8); }
+.link-more--accent:hover svg { background: #fff; color: var(--violet); }
+
+/* Футер на телефоне: «Заказать звонок» на всю ширину */
+@media (max-width: 760px) {
+  .footer__top .header__contacts > .btn { flex: 1 1 100%; width: 100%; justify-content: center; }
+}
+
+/* Мобильное меню: мягкие размытые пятна на фоне, контакты одной строкой с мессенджерами */
+.mnav { background: #0f0b20; isolation: isolate; }
+.mnav::before { content: ''; position: fixed; inset: -60px; z-index: -2; pointer-events: none; filter: blur(60px);
+  background:
+    radial-gradient(46% 34% at 80% 20%, rgba(139, 44, 245, .75), transparent 72%),
+    radial-gradient(44% 32% at 14% 86%, rgba(201, 42, 232, .5), transparent 72%),
+    radial-gradient(38% 26% at 62% 96%, rgba(64, 76, 255, .45), transparent 72%); }
+.mnav::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--grain); }
+.mnav__bottom { gap: 20px; }
+.mnav__contacts { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.mnav__phone { display: grid; gap: 4px; }
+.mnav__phone a:first-child { font-family: var(--font-head); font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.mnav__phone a:last-child { font-size: 15px; color: rgba(236, 230, 255, .65); }
+.mnav__contacts .msgr { gap: 10px; }
+.mnav__contacts .msgr a { width: 44px; height: 44px; color: #fff; }
+
+/* Кнопка «подарок» на мобильной: ровный круг, иконка не сжимается */
+.gift-fab__ico { flex: none; }
+@media (max-width: 760px) {
+  .gift-fab { width: 56px; height: 56px; padding: 0; gap: 0; justify-content: center; }
+  .gift-fab__ico { width: 44px; height: 44px; }
+}
+
+/* Бургер: SVG с привязкой к пикселям — одинаковая толщина линий при любом масштабе экрана */
+.burger svg { display: block; fill: var(--ink); }
+
+/* Значки в подвале: на планшете и узком десктопе подпись над логотипом, чтобы контент не упирался в края */
+.footer__badges .fbadge { min-width: 0; text-align: center; }
+.fbadge__label { opacity: .75; white-space: nowrap; }
+.fbadge img { max-width: 100%; flex: none; }
+@media (min-width: 761px) and (max-width: 1240px) {
+  .footer__badges { gap: 16px; }
+  .footer__badges .fbadge { flex-direction: column; gap: 10px; height: auto; min-height: 128px; padding: 22px 20px; font-size: 15px; }
+  .fbadge__logo--astana { height: 40px; }
+  .fbadge__logo--sk { height: 32px; }
+  .fbadge__icon { width: 44px; height: 44px; }
+}
+@media (max-width: 760px) {
+  .footer__badges .fbadge { gap: 14px; padding: 0 18px; }
+  .fbadge__logo--astana { height: 38px; }
+  .fbadge__logo--sk { height: 30px; }
+}
+
+/* ≤400px: в шапке не хватает места — мессенджеры убираем (они есть в бургер-меню), логотип чуть компактнее */
+@media (max-width: 400px) {
+  .header .header__contacts .msgr { display: none; }
+  .header .logo { gap: 8px; }
+}
+/* Низ подвала не перекрывается плавающими кнопками «подарок» и «наверх» */
+.footer__bottom { padding-bottom: 84px; }
+
+/* Планшет (2 колонки): карточка без пары — на всю ширину, горизонтально */
+@media (min-width: 761px) and (max-width: 1080px) {
+  .grid > .card--span { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .grid > .card--span .cover { aspect-ratio: auto; height: 100%; min-height: 280px; }
+  .grid > .card--span .card__body { padding: 30px 32px; justify-content: center; }
+  .grid > .card--span .card__title { font-size: 24px; }
+
+  /* «С чего начать»: третий маршрут — на всю ширину, иллюстрация слева, список справа */
+  .routes > .route:nth-child(3):last-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-content: start; padding: 8px 30px 28px 8px; }
+  .routes > .route:nth-child(3):last-child::before { grid-column: 1; grid-row: 1 / 7; height: auto; min-height: 100%; margin: 0; background-position: center, 0 0, 0 0, 0 0; background-size: 88% auto, auto, auto, auto; }
+  .routes > .route:nth-child(3):last-child > * { grid-column: 2; }
+  .routes > .route:nth-child(3):last-child .route__ico { margin: 22px 0 18px; }
+}
+@media (min-width: 761px) and (max-width: 1080px) {
+  .grid > .card--span .card__title { font-size: clamp(20px, 2.4vw, 24px); }
+}
+
+/* Рубрики: лента уходит под мягкий фейд, а не обрезается встык у «Подписаться» */
+.chips { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
+.chips.is-end { -webkit-mask-image: none; mask-image: none; }
+
+/* Узкие экраны (320–400): одиночные колонки не распираются содержимым */
+@media (max-width: 1080px) {
+  .hero__in, .audit, .cases, .top, .top__main { grid-template-columns: minmax(0, 1fr); }
+  .clients { grid-template-columns: minmax(0, 1fr); }
+  .client { min-width: 0; }
+}
+@media (max-width: 760px) {
+  .routes, .grid, .duo { grid-template-columns: minmax(0, 1fr); }
+  .badges span { max-width: 100%; height: auto; min-height: 46px; padding-top: 8px; padding-bottom: 8px; line-height: 1.3; }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: min(34px, calc((100vw - 32px) / 9)); }
+  .client__res { flex-basis: 96px; padding-left: 12px; }
+  .client__info { padding-right: 12px; }
+  .client__logo img { width: 118px; }
+  .client__logo img[src*="vyiskali"] { width: 118px; }
+  .client__res { flex-basis: 88px; }
+  .client__res b { font-size: 26px; }
+  .hero__stats > div { padding: 0 12px; }
+  .hero__stats b { font-size: 23px; }
+  .sub__col .btn--tg { padding-left: 18px; padding-right: 18px; font-size: 14px; max-width: 100%; }
+  .audit__card form { grid-template-columns: minmax(0, 1fr); }
+  .audit__card .btn { padding-left: 16px; padding-right: 16px; white-space: normal; }
+}
+@media (max-width: 760px) {
+  /* Форма «Задайте свой вопрос»: правило .ask выше перебивало мобильный отступ */
+  .ask { padding: 28px 20px 24px; }
+  /* Кнопка на всю ширину: текст по центру, но не заходит под стрелку */
+  .sec-head > .link-more { padding-left: 52px; padding-right: 52px; text-align: center; }
+}
+@media (max-width: 380px) {
+  .sec-head > .link-more { padding-left: 44px; padding-right: 48px; font-size: 14px; }
+  .field__label { left: 22px; right: 16px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .case__top { gap: 14px; align-items: flex-start; }
+  .case__logo { width: 64px; height: 48px; border-radius: 10px; }
+  .case__top b { font-size: 17px; }
+}

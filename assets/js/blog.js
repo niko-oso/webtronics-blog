@@ -170,6 +170,8 @@
     var html = '<button class="chip is-active" type="button" role="tab" data-cat="all">Все статьи <sup>' + B.posts.length + '</sup></button>';
     Object.keys(B.cats).forEach(function (k) { html += '<button class="chip" type="button" role="tab" data-cat="' + k + '">' + esc(B.cats[k].name) + ' <sup>' + (counts[k] || 0) + '</sup></button>'; });
     $('#chips').innerHTML = html;
+    var ch = $('#chips'), chEnd = function () { ch.classList.toggle('is-end', ch.scrollLeft + ch.clientWidth >= ch.scrollWidth - 4); };
+    chEnd(); ch.addEventListener('scroll', chEnd, { passive: true }); window.addEventListener('resize', chEnd);
   }
   function filtered() {
     var q = state.q.toLowerCase();
@@ -201,6 +203,14 @@
         '<div class="magnet__alt">' + t('или') + ' <a href="#" data-track="magnet_tg_inline"><svg width="18" height="18" style="background:#2aa3e0;border-radius:50%;padding:3px"><use href="#i-tg"/></svg>' + t('забрать в Telegram-боте') + '</a></div>' +
       '</div></div>';
   }
+  // В сетке из 2 колонок последняя карточка без пары растягивается на всю ширину (горизонтальная)
+  function spanOrphan(grid) {
+    $$('.card--span', grid).forEach(function (c) { c.classList.remove('card--span'); });
+    if (getComputedStyle(grid).gridTemplateColumns.split(' ').length !== 2) return;
+    var kids = [].slice.call(grid.children), mag = $('.magnet', grid), start = mag ? kids.indexOf(mag) + 1 : 0;
+    var tail = kids.slice(start), last = tail[tail.length - 1];
+    if (tail.length % 2 && last && last.classList.contains('card') && !last.classList.contains('card--promo')) last.classList.add('card--span');
+  }
   function renderFeed(append) {
     var list = filtered(), grid = $('#grid');
     var isDefault = state.cat === 'all' && !state.q;
@@ -226,6 +236,7 @@
     var mag = $('.magnet', grid);
     if (mag) { var cards = $$('.card', grid); var anchor = cards[Math.min(cards.length, isDefault ? 6 : 6) - 1]; if (anchor && anchor.nextSibling !== mag) anchor.after(mag); }
     $('#feedTitle').textContent = state.q ? 'Поиск: «' + state.q + '»' : (state.cat === 'all' ? (state.sort === 'new' ? 'Свежие статьи' : 'Все статьи') : catName(state.cat));
+    spanOrphan(grid);
     bindForms(grid);
   }
   function setCat(cat, scroll) {
@@ -244,6 +255,10 @@
   /* ---------- Поиск с подсказками ---------- */
   function initSearch() {
     var input = $('#q'), drop = $('#searchDrop');
+    // на телефоне длинный плейсхолдер обрезается — подставляем короткий
+    var phFull = input.placeholder, mq = window.matchMedia('(max-width: 760px)');
+    var setPh = function () { input.placeholder = mq.matches ? (input.dataset.phM || phFull) : phFull; };
+    setPh(); if (mq.addEventListener) mq.addEventListener('change', setPh);
     function show() {
       var q = input.value.trim().toLowerCase();
       if (q.length < 2) { drop.classList.remove('is-open'); return; }
@@ -512,6 +527,7 @@
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModals(); $('#mnav').classList.remove('is-open'); document.body.style.overflow = ''; } });
     if ($('#loadMore')) $('#loadMore').addEventListener('click', function () { renderFeed(true); track('feed_more'); });
+    if ($('#grid')) { var spanT; window.addEventListener('resize', function () { clearTimeout(spanT); spanT = setTimeout(function () { spanOrphan($('#grid')); }, 150); }); }
     if ($('#sort')) $('#sort').addEventListener('change', function () { state.sort = this.value; renderFeed(false); });
     $$('.select select').forEach(dropdown);
     navMenus();
