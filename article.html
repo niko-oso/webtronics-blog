@@ -716,6 +716,66 @@
   </div>
 </div>
 
+<!-- Окно: акция для дочитавших статью -->
+<div class="modal" id="m-offer" role="dialog" aria-modal="true" aria-labelledby="t-offer">
+  <div class="modal__box modal__box--split offer">
+    <div class="modal__art offer__art" aria-hidden="true">
+      <svg class="offer__ill" viewBox="0 0 280 260" width="280" height="260">
+        <defs>
+          <linearGradient id="ofG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b2cf5"/><stop offset="1" stop-color="#c92ae8"/></linearGradient>
+          <filter id="ofS" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#14062e" flood-opacity=".5"/></filter>
+        </defs>
+        <!-- отчёт аудита -->
+        <g filter="url(#ofS)" transform="rotate(-8 100 120)">
+          <rect x="34" y="38" width="140" height="176" rx="16" fill="#fff"/>
+          <rect x="50" y="56" width="58" height="8" rx="4" fill="#e9defb"/>
+          <text x="50" y="92" font-family="Manrope,Inter,sans-serif" font-size="13" font-weight="800" fill="#1a1038">Аудит сайта</text>
+          <path d="M52 172 L74 150 L92 160 L118 128 L150 112" fill="none" stroke="url(#ofG)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="150" cy="112" r="6" fill="#c92ae8"/>
+          <rect x="50" y="186" width="44" height="7" rx="3.5" fill="#efe8fb"/><rect x="100" y="186" width="56" height="7" rx="3.5" fill="#efe8fb"/>
+          <rect x="50" y="104" width="34" height="7" rx="3.5" fill="#efe8fb"/>
+        </g>
+        <!-- купон −20% -->
+        <g class="offer__tag" filter="url(#ofS)">
+          <g transform="rotate(10 196 168)">
+            <path d="M136 132 h118 a12 12 0 0 1 12 12 v14 a10 10 0 0 0 0 20 v14 a12 12 0 0 1 -12 12 h-118 a12 12 0 0 1 -12 -12 v-14 a10 10 0 0 0 0 -20 v-14 a12 12 0 0 1 12 -12z" fill="url(#ofG)"/>
+            <path d="M166 140 v56" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-dasharray="4 5"/>
+            <text x="146" y="174" font-family="Manrope,Inter,sans-serif" font-size="11" font-weight="800" fill="#fff" transform="rotate(-90 151 168)">SEO</text>
+            <text x="214" y="176" text-anchor="middle" font-family="Manrope,Inter,sans-serif" font-size="34" font-weight="800" fill="#fff" letter-spacing="-1">−20%</text>
+            <text x="214" y="194" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="rgba(255,255,255,.85)">первый месяц</text>
+          </g>
+        </g>
+        <!-- бейдж 0 ₽ -->
+        <g class="offer__free">
+          <circle cx="206" cy="58" r="30" fill="#fff" filter="url(#ofS)"/>
+          <text x="206" y="58" text-anchor="middle" font-family="Manrope,Inter,sans-serif" font-size="17" font-weight="800" fill="#8b2cf5">0 ₽</text>
+          <text x="206" y="73" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#7b6f99">аудит</text>
+        </g>
+        <path class="offer__spark" d="M250 108 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#fff"/>
+        <path class="offer__spark offer__spark--2" d="M28 222 l2 5.5 5.5 2 -5.5 2 -2 5.5 -2 -5.5 -5.5 -2 5.5 -2z" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="modal__content">
+      <button class="modal__close" type="button" aria-label="Закрыть" data-close><svg width="20" height="20"><use href="#i-close"/></svg></button>
+      <div class="timer offer__timer"><i class="timer__dot"></i>Осталось <b id="offerLeft">48:00:00</b></div>
+      <h2 id="t-offer" style="font-size:28px">Аудит сайта бесплатно и&nbsp;−20% на&nbsp;первый месяц&nbsp;SEO</h2>
+      <p class="modal__sub" style="font-size:16px">Специально для читателей блога. Найдём 20&nbsp;точек роста и&nbsp;пришлём отчёт за&nbsp;48&nbsp;часов.</p>
+      <ul class="offer__list">
+        <li>Разбор технических ошибок и&nbsp;скорости</li>
+        <li>Семантика конкурентов и&nbsp;упущенный спрос</li>
+        <li>План работ на&nbsp;3&nbsp;месяца с&nbsp;прогнозом</li>
+      </ul>
+      <form data-form="offer" novalidate>
+        <label class="field field--gray"><span class="field__label">Адрес сайта</span><input type="text" name="site" inputmode="url" placeholder="example.ru"></label>
+        <label class="field field--gray field--phone"><span class="field__label">Номер телефона *</span><i class="flag"></i><input type="tel" name="phone" required inputmode="tel" value="+7 "></label>
+        <button class="btn btn--grad btn--block" type="submit">Забрать аудит и&nbsp;скидку</button>
+      </form>
+      <p class="consent">Нажимая на&nbsp;кнопку, вы&nbsp;даете согласие на&nbsp;обработку ваших персональных данных, согласно <a href="https://webtronics.ru/privacy-policy/">политике конфиденциальности</a></p>
+      <div class="success" style="text-align:left"><h2 style="font-size:26px">Скидка закреплена за&nbsp;вами 🎉</h2><p>Менеджер свяжется в&nbsp;течение 15&nbsp;минут в&nbsp;рабочее время и&nbsp;уточнит детали аудита.</p></div>
+    </div>
+  </div>
+</div>
+
 <!-- Окно: подписка -->
 <div class="modal" id="m-subscribe" role="dialog" aria-modal="true" aria-labelledby="t-sub">
   <div class="modal__box" style="max-width:600px">

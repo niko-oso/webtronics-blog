@@ -156,16 +156,14 @@ body { color: var(--text); font-feature-settings: 'cv11', 'ss01'; }
 .card .cover { border-radius: 18px; }
 .card__body { padding: 20px 14px 12px; }
 .card__cat { display: inline-flex; align-items: center; font-weight: 600; color: var(--violet); }
-.card__date { color: var(--muted-2); }
+.card__date { color: var(--muted-2); margin-left: 0; }
+.card__date::before { content: none; }
 .card__title { font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -.02em; transition: color .2s; }
 .card:hover .card__title { color: var(--violet); }
 .card__ex { color: var(--muted); }
 .meta { padding-top: 20px; }
-.card .meta { padding-right: 46px; }
-.meta::after { content: ''; position: absolute; right: 22px; bottom: 20px; width: 36px; height: 36px; border-radius: 50%; background: var(--arrow) center / 16px no-repeat, var(--ink); transition: background-color .25s, transform .25s; }
-.card:hover .meta::after { background: var(--arrow) center / 16px no-repeat, var(--grad); transform: rotate(45deg); }
 .save { top: 20px; right: 20px; }
-.new-dot { background: #e8fbf0; }
+.new-dot { background: #e6f9f0; color: #05875a; }
 
 /* ---------- Главное ---------- */
 .top { gap: 28px; }
@@ -330,7 +328,9 @@ body { color: var(--text); font-feature-settings: 'cv11', 'ss01'; }
 /* ---------- Плавающие элементы и окна ---------- */
 .gift-fab { box-shadow: 0 0 0 1px var(--line), 0 24px 50px -18px rgba(40, 20, 90, .45); font-family: var(--font-head); }
 .slidein { border-radius: 26px; box-shadow: 0 0 0 1px var(--line), 0 30px 70px -20px rgba(40, 20, 90, .45); }
-.cookie { background: var(--night-2); border-radius: 22px; box-shadow: 0 24px 50px -16px rgba(10, 4, 30, .6); }
+.cookie { background: #fff; color: var(--ink); border-radius: 22px; box-shadow: 0 24px 60px -18px rgba(54, 24, 120, .35); }
+.cookie a { color: var(--ink); text-decoration-color: rgba(17,12,34,.35); text-underline-offset: 2px; }
+.cookie a:hover { color: var(--violet, #8b2cf5); }
 .modal { background: rgba(14, 10, 29, .6); }
 .modal__box { border-radius: var(--radius-lg); }
 .modal h2 { font-weight: 800; letter-spacing: -.03em; }
@@ -415,10 +415,6 @@ body { color: var(--text); font-feature-settings: 'cv11', 'ss01'; }
 .rubrics__sub, .rubrics__sub:hover { background: var(--grad); color: #fff; box-shadow: 0 8px 20px -10px rgba(139, 44, 245, .8); }
 .rubrics__sub:hover { background: var(--grad-hover); }
 
-/* стрелка в карточке: светло-фиолетовая, при наведении — градиент */
-.meta::after { background: var(--arrow-v) center / 16px no-repeat, var(--violet-soft); }
-.card:hover .meta::after { background: var(--arrow) center / 16px no-repeat, var(--grad); }
-
 /* таблетки и плашки без контура */
 .cover__tag { background: rgba(255,255,255,.18); box-shadow: none; }
 .tags a { background: #f3eefc; box-shadow: none; }
@@ -455,8 +451,8 @@ body { color: var(--text); font-feature-settings: 'cv11', 'ss01'; }
 .dd__list button.is-sel::after { content: ''; position: absolute; right: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%238b2cf5' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 
 /* ---------- «Подписаться» у рубрик: белая, контур и текст фирменного цвета; при наведении — заливка градиентом ---------- */
-.rubrics__sub, .rubrics__sub:hover, .btn--ring, .btn--ring:hover { border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; color: var(--violet); box-shadow: 0 8px 20px -12px rgba(139, 44, 245, .55); }
-.rubrics__sub:hover, .btn--ring:hover { background: var(--grad) border-box; color: #fff; box-shadow: 0 12px 26px -10px rgba(139, 44, 245, .8); }
+.rubrics__sub, .rubrics__sub:hover, .btn--ring, .btn--ring:hover { border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; color: var(--violet); box-shadow: none; }
+.rubrics__sub:hover, .btn--ring:hover { background: var(--grad) border-box; color: #fff; box-shadow: none; }
 
 /* ---------- Ответы читателям: баланс колонок, читаемые поля ---------- */
 .qa { align-items: start; }
@@ -474,8 +470,8 @@ body { color: var(--text); font-feature-settings: 'cv11', 'ss01'; }
 @media (max-width: 760px) { .dd__btn { width: 100%; } .dd__list { left: 0; } }
 
 /* «Читать полностью» в SEO-тексте — в стиле «Подписаться»: белая, градиентный контур, фирменный текст */
-.seo-text__toggle { height: 48px; padding: 0 28px; gap: 0; justify-content: center; border: 2px solid transparent; border-radius: 100px; background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; color: var(--violet); font-family: var(--font-head); font-size: 15px; font-weight: 700; box-shadow: 0 8px 20px -12px rgba(139, 44, 245, .55); }
-.seo-text__toggle:hover { background: var(--grad) border-box; color: #fff; box-shadow: 0 12px 26px -10px rgba(139, 44, 245, .8); }
+.seo-text__toggle { height: 48px; padding: 0 28px; gap: 0; justify-content: center; border: 2px solid transparent; border-radius: 100px; background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; color: var(--violet); font-family: var(--font-head); font-size: 15px; font-weight: 700; box-shadow: none; }
+.seo-text__toggle:hover { background: var(--grad) border-box; color: #fff; box-shadow: none; }
 
 /* ---------- Шапка: выпадающие меню «Услуги» и «Партнерам» ---------- */
 .header__in { position: relative; }
@@ -530,7 +526,7 @@ body { color: var(--text); font-feature-settings: 'cv11', 'ss01'; }
 .cover--img { background: transparent; }
 .cover__img { position: absolute; inset: -1px; z-index: -1; width: calc(100% + 2px); height: calc(100% + 2px); object-fit: cover; object-position: 50% 45%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 a:hover .cover__img, .card:hover .cover__img { transform: scale(1.04); }
-.cover--img .cover__tag { background: rgba(14,9,34,.55); box-shadow: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.cover__tag, .cover--img .cover__tag { background: #fff; color: var(--ink); box-shadow: 0 6px 16px -6px rgba(20,10,50,.35); backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* Логотипы клиентов (белые SVG с webtronics.ru) */
 .client__logo { min-width: 150px; }
@@ -598,9 +594,9 @@ a:hover .cover__img, .card:hover .cover__img { transform: scale(1.04); }
 }
 
 /* Акцентная кнопка в шапке секции — в стилистике «Подписаться»: белая, градиентный контур, текст фирменного цвета; при наведении — заливка */
-.link-more--accent, .section--dark .link-more--accent { border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; color: var(--violet); box-shadow: 0 8px 20px -12px rgba(139, 44, 245, .55); transition: color .2s, box-shadow .2s; }
+.link-more--accent, .section--dark .link-more--accent { border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box; color: var(--violet); box-shadow: none; transition: color .2s, box-shadow .2s; }
 .link-more--accent svg { background: var(--grad); color: #fff; transition: transform .2s, background .2s, color .2s; }
-.link-more--accent:hover { background: var(--grad) border-box; color: #fff; box-shadow: 0 12px 26px -10px rgba(139, 44, 245, .8); }
+.link-more--accent:hover { background: var(--grad) border-box; color: #fff; box-shadow: none; }
 .link-more--accent:hover svg { background: #fff; color: var(--violet); }
 
 /* Футер на телефоне: «Заказать звонок» на всю ширину */
@@ -721,3 +717,36 @@ a:hover .cover__img, .card:hover .cover__img { transform: scale(1.04); }
 /* burger menu: light hairlines between top-level items */
 .mnav__list > li + li { border-top: 1px solid rgba(236, 230, 255, .09); }
 .mnav__list > li > a, .mnav__list > li > .mnav__sub > summary { padding-top: 13px; padding-bottom: 13px; }
+
+/* promo bar gift: hop + wiggle every few seconds with two sparkles; still between beats */
+.promo__gift { position: relative; display: inline-block; line-height: 1; transform-origin: 50% 90%; animation: giftHop 4.2s cubic-bezier(.3,.7,.4,1) 1s infinite; }
+.promo__gift::before, .promo__gift::after { content: ''; position: absolute; width: 8px; height: 8px; pointer-events: none; opacity: 0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); background: #fff; animation: giftSpark 4.2s ease-out 1s infinite; }
+.promo__gift::before { left: -7px; top: -4px; }
+.promo__gift::after { right: -8px; top: 2px; width: 6px; height: 6px; animation-delay: 1.12s; }
+@keyframes giftHop {
+  0%, 30%, 100% { transform: none; }
+  6% { transform: translateY(-5px) scale(1.08) rotate(-10deg); }
+  12% { transform: translateY(0) scale(.96, 1.04) rotate(8deg); }
+  17% { transform: rotate(-6deg); }
+  22% { transform: rotate(4deg); }
+  26% { transform: rotate(-2deg); }
+}
+@keyframes giftSpark {
+  0%, 4% { opacity: 0; transform: scale(.2) rotate(0); }
+  10% { opacity: 1; transform: scale(1.2) rotate(45deg); }
+  20%, 100% { opacity: 0; transform: scale(.4) rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) { .promo__gift, .promo__gift::before, .promo__gift::after { animation: none; } }
+
+/* badge above popup titles (timer / gift): modern coral-rose red */
+.timer { gap: 8px; height: 32px; padding: 0 14px; color: #d6204a; font-weight: 700;
+  background: linear-gradient(90deg, #fff0f2, #fff4ef); }
+.timer b { font-variant-numeric: tabular-nums; letter-spacing: .02em; background: linear-gradient(90deg, #ff2e5f, #ff7a4d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.timer__dot { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #ff4d6d, #ff8a5c); }
+.timer__dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #ff4d6d; animation: timerPing 1.6s ease-out infinite; }
+@keyframes timerPing { from { transform: scale(1); opacity: .6; } to { transform: scale(2.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .timer__dot::after { animation: none; } }
+
+/* gift badge in the checklist popup: brand violet instead of red */
+#magnetBadge { color: var(--violet); background: linear-gradient(90deg, #f3eaff, #fbeafd); }

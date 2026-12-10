@@ -89,7 +89,7 @@
     return '<article class="card ' + (cls || '') + '">' +
       cover(p) + saveBtn(p) +
       '<div class="card__body">' +
-        '<span class="card__cat">' + esc(catName(p.cat)) + '<span class="card__date">' + fmtDate(p.date) + '</span>' + (isNew(p) ? '<span class="new-dot">Новое</span>' : '') + '</span>' +
+        '<span class="card__cat"><span class="card__date">' + fmtDate(p.date) + '</span>' + (isNew(p) ? '<span class="new-dot">Новое</span>' : '') + '</span>' +
         '<h3 class="card__title"><a href="' + href(p) + '" data-read="' + p.id + '">' + t(p.title) + '</a></h3>' +
         '<p class="card__ex">' + t(p.ex) + '</p>' +
         meta(p, true) +
@@ -120,7 +120,7 @@
     state.topIds = [big.id, duo[0].id, duo[1].id].concat(B.posts.filter(function (p) { return p.featured; }).map(function (p) { return p.id; }));
     $('#topMain').innerHTML =
       '<article class="big-card card" data-reveal>' + cover(big) + saveBtn(big) +
-        '<div class="card__body"><span class="card__cat">' + esc(catName(big.cat)) + '<span class="card__date">' + fmtDate(big.date) + '</span>' + (isNew(big) ? '<span class="new-dot">Новое</span>' : '') + '</span>' +
+        '<div class="card__body"><span class="card__cat"><span class="card__date">' + fmtDate(big.date) + '</span>' + (isNew(big) ? '<span class="new-dot">Новое</span>' : '') + '</span>' +
         '<h3 class="card__title"><a href="' + href(big) + '" data-read="' + big.id + '">' + t(big.title) + '</a></h3>' +
         '<p class="card__ex">' + t(big.ex) + '</p>' + meta(big, true) + '</div></article>' +
       '<div class="duo">' + duo.map(function (p) { return card(p).replace('<article class="card ', '<article data-reveal class="card '); }).join('') + '</div>';
@@ -435,9 +435,9 @@
      - кто оставил заявку — больше не видит автоматических окон;
      - закрытое окно не показывается 3 дня.                       */
   var started = NOW;
-  function canAuto(key) {
+  function canAuto(key, anyTime) {
     if (session.get('auto_shown')) return false;
-    if (Date.now() - started < 20000) return false;
+    if (!anyTime && Date.now() - started < 20000) return false;
     if (store.get('lead', 0)) return false;
     if (anyModalOpen()) return false;
     var until = store.get('snooze_' + key, 0);
@@ -467,7 +467,31 @@
       track('popup_open', { popup: 'slidein', source: src });
     }
     $('[data-close-slidein]').addEventListener('click', function () { slide.classList.remove('is-visible'); snooze('slidein', 3); });
-    setTimeout(function () { showSlide('timer'); }, 60000);
+
+    // Статья: акция для читателей. Заменяет выезжающую консультацию (одно авто-окно за визит).
+    // Показ: читатель дошёл до середины текста статьи (без ограничения по времени на странице).
+    // Срок акции личный: 48 часов с первого показа, хранится в браузере.
+    var offer = $('#m-offer'), offerMid = $('#prose'), offerTick = null;
+    function offerTimer() {
+      var el = $('#offerLeft'); if (!el) return;
+      var d = store.get('offer_deadline', 0);
+      if (!d || d < Date.now()) { d = Date.now() + 48 * 3600 * 1000; store.set('offer_deadline', d); }
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      var tick = function () {
+        var s = Math.max(0, Math.floor((d - Date.now()) / 1000));
+        el.textContent = p(Math.floor(s / 3600)) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60);
+        if (!offer.classList.contains('is-open')) clearInterval(offerTick);
+      };
+      clearInterval(offerTick); tick(); offerTick = setInterval(tick, 1000);
+    }
+    function showOffer(src) {
+      if (!canAuto('offer', true)) return;
+      session.set('auto_shown', '1'); snooze('offer', 3);
+      openModal('offer', src); offerTimer();
+    }
+    // Проверка/показ без условий: article.html#offer
+    if (offer && location.hash === '#offer') setTimeout(function () { openModal('offer', 'hash'); offerTimer(); }, 400);
+    if (!offer) setTimeout(function () { showSlide('timer'); }, 60000);
 
     // Кнопка «наверх»: появляется после первого экрана, прячется под окном консультации
     var toTop = document.createElement('button');
@@ -487,7 +511,8 @@
         fab.classList.toggle('is-visible', y > hero.offsetHeight * .8 && !slide.classList.contains('is-visible') && !atFoot);
         toTop.classList.toggle('is-visible', y > innerHeight && !slide.classList.contains('is-visible') && !atFoot);
         var depth = (y + innerHeight) / document.documentElement.scrollHeight;
-        if (depth > .55) showSlide('scroll');
+        if (offer) { if (offerMid) { var pr = offerMid.getBoundingClientRect(); if (pr.top + pr.height / 2 < innerHeight * .5) showOffer('read_half'); } }
+        else if (depth > .55) showSlide('scroll');
       });
     }, { passive: true });
 
