@@ -214,10 +214,11 @@ body { color: var(--text); font-feature-settings: 'cv11', 'ss01'; }
 .card--promo { padding: 34px 30px 30px; background: var(--grain), radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.22), transparent 55%), var(--grad); box-shadow: 0 30px 60px -28px rgba(139, 44, 245, .8); }
 .card--promo:hover { box-shadow: 0 36px 70px -28px rgba(139, 44, 245, .95); }
 .card--promo h3 { font-size: 27px; font-weight: 800; letter-spacing: -.03em; }
-.card--promo__deco { right: -60px; top: -60px; width: 220px; height: 220px; border: 36px solid rgba(255,255,255,.12); }
-.promo-steps li { background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+.card--promo { overflow: hidden; isolation: isolate; }
+.card--promo__deco { display: block; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; border: 0; border-radius: 0; background: url(../img/shapes/glass-promo.svg) center / cover no-repeat; pointer-events: none; }
+.promo-steps li { background: rgba(255,255,255,.14); box-shadow: none; }
 .card--promo .btn { color: var(--ink); background: #fff; }
-.card--promo .meta::after, .card--promo .card__cat { color: rgba(255,255,255,.85); }
+.card--promo .card__cat { color: rgba(255,255,255,.85); }
 
 /* Лид-магнит */
 .magnet { border-radius: var(--radius-lg); background: var(--grain), var(--aurora); padding: 52px 56px; box-shadow: 0 40px 80px -40px rgba(30, 10, 80, .7); }
@@ -750,3 +751,4 @@ a:hover .cover__img, .card:hover .cover__img { transform: scale(1.04); }
 
 /* gift badge in the checklist popup: brand violet instead of red */
 #magnetBadge { color: var(--violet); background: linear-gradient(90deg, #f3eaff, #fbeafd); }
+

@@ -30,7 +30,7 @@ window.BLOG = {
   posts: [
     { id: 1, cat: 'seo', title: 'SEO-стратегия: полное руководство по разработке с примерами и шаблоном на 2026 год',
       ex: 'Пошагово собираем стратегию продвижения с учётом ИИ-ответов поисковиков и последних обновлений алгоритмов. В конце — шаблон, который можно забрать себе.',
-      url: 'https://webtronics.ru/blog/seo-strategiya-2026/', date: '2025-12-29', updated: '2026-02-27', read: 31, views: 2700, author: 'chernousov', img: 'assets/img/covers/01-seo-strategy.jpg',
+      url: 'https://webtronics.ru/blog/seo-strategiya-2026/', date: '2025-12-29', updated: '2026-02-27', read: 31, views: 2700, author: 'chernousov', img: 'assets/img/covers/01-seo-strategy-month.jpg',
       page: 'article.html', // свёрстанная детальная страница макета
       featured: true },
     { id: 2, cat: 'seo', title: 'Как проверить SEO-подрядчика: отчет, Метрика и смена исполнителя',
