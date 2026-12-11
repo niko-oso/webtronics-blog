@@ -68,16 +68,16 @@ window.BLOG = {
       url: 'https://webtronics.ru/blog/smozhet-li-iskusstvennyj-intellekt-polnostyu-zamenit-cheloveka/', date: '2024-11-18', read: 8, views: 4200, author: 'chernousov', img: 'assets/img/covers/12-ai-and-people.jpg' },
     { id: 13, cat: 'marketing', title: 'Email-маркетинг: что такое, виды, как использовать',
       ex: 'Как компании поддерживают связь с аудиторией через рассылки, какие бывают письма и с чего начать.',
-      url: 'https://webtronics.ru/blog/emailmarketing-chto-takoe-vidy-kak-ispolzovat/', date: '2024-11-11', read: 9, views: 5600, author: 'popov', img: 'assets/img/covers/13-email-marketing.svg' },
+      url: 'https://webtronics.ru/blog/emailmarketing-chto-takoe-vidy-kak-ispolzovat/', date: '2024-11-11', read: 9, views: 5600, author: 'popov', img: 'assets/img/covers/13-email-marketing.jpg' },
     { id: 14, cat: 'business', title: 'Почему KPI не всегда работает в России',
       ex: 'Системой KPI пользуются компании по всему миру, но у нас она часто буксует. Разбираем причины и как это исправить.',
-      url: 'https://webtronics.ru/blog/pochemu-kpi-ne-vsegda-rabotaet-v-rossii/', date: '2024-11-07', read: 7, views: 3800, author: 'chernousov', img: 'assets/img/covers/14-kpi.svg' },
+      url: 'https://webtronics.ru/blog/pochemu-kpi-ne-vsegda-rabotaet-v-rossii/', date: '2024-11-07', read: 7, views: 3800, author: 'chernousov', img: 'assets/img/covers/14-kpi.jpg' },
     { id: 15, cat: 'answer', title: 'Как закрыть страницы сайта от индексации',
       ex: 'Как сделать так, чтобы служебные страницы не попадали в выдачу: robots.txt, мета-тег noindex и другие способы.',
-      url: 'https://webtronics.ru/blog/kak-zakryt-straniczy-sajta-ot-indeksaczii/', date: '2024-04-18', read: 6, views: 8900, author: 'seo', img: 'assets/img/covers/15-noindex.svg' },
+      url: 'https://webtronics.ru/blog/kak-zakryt-straniczy-sajta-ot-indeksaczii/', date: '2024-04-18', read: 6, views: 8900, author: 'seo', img: 'assets/img/covers/15-noindex.jpg' },
     { id: 16, cat: 'answer', title: 'Что такое SERM и как работает управление репутацией компании в интернете',
       ex: 'Какую роль в продвижении играет репутация в поиске и как работать с отзывами о компании.',
-      url: 'https://webtronics.ru/blog/chto-takoe-serm-i-kak-rabotaet-upravlenie-reputaciej-kompanii-v-internete/', date: '2024-01-23', read: 7, views: 5300, author: 'grigoryan', img: 'assets/img/covers/16-reputation.svg' }
+      url: 'https://webtronics.ru/blog/chto-takoe-serm-i-kak-rabotaet-upravlenie-reputaciej-kompanii-v-internete/', date: '2024-01-23', read: 7, views: 5300, author: 'grigoryan', img: 'assets/img/covers/16-reputation.jpg' }
   ],
 
   routes: [

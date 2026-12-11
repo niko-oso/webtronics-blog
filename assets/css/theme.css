@@ -571,11 +571,16 @@ a:hover .cover__img, .card:hover .cover__img { transform: scale(1.04); }
 }
 .footer__badges .fbadge span { height: auto; display: inline; padding: 0; background: none; box-shadow: none; border-radius: 0; font-size: inherit; color: inherit; }
 
-/* «Маршруты чтения»: тематические иллюстрации вместо номеров 01–03 */
-.route::before { content: ''; background: var(--route-art) right 8px center / auto 100% no-repeat, var(--grain), radial-gradient(120% 140% at 0% 0%, rgba(255,255,255,.18), transparent 50%), var(--route-bg, var(--grad)); }
-.route:nth-child(1) { --route-art: url(../img/shapes/route-1.svg); }
-.route:nth-child(2) { --route-art: url(../img/shapes/route-2.svg); }
-.route:nth-child(3) { --route-art: url(../img/shapes/route-3.svg); }
+/* «Маршруты чтения»: иллюстрации вместо номеров 01–03 */
+.route::before { content: ''; height: auto; aspect-ratio: 2.3; background: var(--route-art) center / cover no-repeat, #e9d8fd; }
+.route:nth-child(1) { --route-art: url(../img/routes/route-1.jpg); }
+.route:nth-child(2) { --route-art: url(../img/routes/route-2.jpg); }
+.route:nth-child(3) { --route-art: url(../img/routes/route-3.jpg); }
+@media (min-width: 761px) and (max-width: 1080px) {
+  .routes > .route.route:nth-child(3):last-child { display: flex; padding: 0 30px 28px; }
+  .routes > .route.route:nth-child(3):last-child::before { min-height: 0; margin: 8px -22px 0; aspect-ratio: 2.7; background-size: cover; background-position: center 60%; }
+  .routes > .route.route:nth-child(3):last-child .route__ico { margin: -32px 0 20px; }
+}
 
 /* Поиск на телефоне: ровная круглая кнопка с белой лупой, без дублирующей иконки слева */
 @media (max-width: 760px) {
@@ -752,3 +757,9 @@ a:hover .cover__img, .card:hover .cover__img { transform: scale(1.04); }
 /* gift badge in the checklist popup: brand violet instead of red */
 #magnetBadge { color: var(--violet); background: linear-gradient(90deg, #f3eaff, #fbeafd); }
 
+
+/* Мобильный hero: чуть плотнее отступы до лида и до поиска */
+@media (max-width: 760px) {
+  .hero__text { margin-top: 20px; }
+  .search { margin-top: 30px; }
+}
